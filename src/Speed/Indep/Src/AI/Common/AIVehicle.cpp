@@ -796,10 +796,20 @@ void AIVehicle::UpdateRoadNavInfo() {
     }
 
     UMath::Vector3 position;
+#ifdef EA_PLATFORM_WIN32
+    const UMath::Vector3 &vel = this->GetLinearVelocity();
+    const UMath::Vector3 &pos = this->GetPosition();
+    UMath::ScaleAdd(pos, 0.65f, vel, position);
+#else
     UMath::ScaleAdd(this->GetLinearVelocity(), 0.65f, this->GetPosition(), position);
+#endif
     this->mDrivableToNav = !this->WorldCollision(position, pdrivetonav->GetPosition());
     UMath::Sub(pdrivetonav->GetPosition(), this->GetPosition(), this->mDirToNav);
+#ifdef EA_PLATFORM_WIN32
+    VU0_v3unit(this->mDirToNav, this->mDirToNav);
+#else
     UMath::Unit(this->mDirToNav, this->mDirToNav);
+#endif
 }
 
 void AIVehicle::OnReverse(float dT) {
@@ -819,10 +829,18 @@ void AIVehicle::OnReverse(float dT) {
 
     UMath::Vector3 dirVector;
     UMath::Sub(this->mDest, this->GetPosition(), dirVector);
+#ifdef EA_PLATFORM_WIN32
+    VU0_v3unit(dirVector, dirVector);
+#else
     UMath::Unit(dirVector, dirVector);
+#endif
 
     const UMath::Vector3 &forwardVector = this->GetForwardVector();
+#ifdef EA_PLATFORM_WIN32
+    float facingDot = forwardVector.z * dirVector.z + forwardVector.y * dirVector.y + forwardVector.x * dirVector.x;
+#else
     float facingDot = UMath::Dot(forwardVector, dirVector);
+#endif
 
     if (this->mITransmission->IsReversing() && facingDot > 0.0f) {
         this->mITransmission->Shift(G_FIRST);
