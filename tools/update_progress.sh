@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build, write the progress json files to OUT_DIR (default build/progress) and add to progress/history.json
 # every PR merge commit and PR parent commit of the fork that it lacks (HEAD is only recorded when it is one of them).
-# Each missing commit uses the upstream CI report when one exists, else is built in a scratch worktree.
+# A missing commit that changes no build input copies its parent's rows; otherwise it uses the upstream CI report when one exists, else is built in a scratch worktree.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out="${1:-build/progress}"
@@ -12,7 +12,8 @@ python tools/area_progress.py "$out" build/$V/report.json
 scratch=build/progress-scratch
 trap 'git worktree remove --force $scratch 2>/dev/null || true' EXIT
 for c in $(python tools/pr_progress.py | tr -d "\r"); do
-  if [ "$c" = "$(git rev-parse HEAD)" ]; then report=build/$V/report.json
+  if python tools/pr_progress.py --copy $c; then continue  # no build-relevant change: same numbers as its parent
+  elif [ "$c" = "$(git rev-parse HEAD)" ]; then report=build/$V/report.json
   else
     report=build/progress-report.json
     id=$(gh api "repos/dbalatoni13/nfsmw/actions/artifacts?name=${V}_report&per_page=100" --jq ".artifacts[]|select(.workflow_run.head_sha==\"$c\")|.id" | head -1)
