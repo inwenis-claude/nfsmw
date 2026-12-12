@@ -139,7 +139,7 @@ def update_history(commit, areas):
     rows += [{"date": date, "commit": sha, **{k: a[k] for k in ("area", "bytes", "matched_bytes", "functions", "matched_functions", "matched_pct")}} for a in areas]
     rows.sort(key=lambda r: (r["date"], r["area"]))
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"rows": rows, "meta": [{"label": "Made by", "value": "tools/area_progress.py"}]}, indent=1))
+    path.write_text(json.dumps({"rows": rows, "meta": [{"label": "Made by", "value": Path(__file__).resolve().relative_to(ROOT).as_posix()}]}, indent=1))
 
 
 if __name__ == "__main__":
