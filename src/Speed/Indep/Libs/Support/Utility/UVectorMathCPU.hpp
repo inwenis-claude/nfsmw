@@ -28,7 +28,11 @@ inline void VU0_v4unitcrossprodxyz(const UMath::Vector4 &a, const UMath::Vector4
 
 // Decl: Carbon: UVectorMathCPU.hpp: 129, GC MW: UVectorMathGC.hpp: 220, PS2 MW: UVectorMath.hpp: 621
 inline void VU0_v3unit(const UMath::Vector3 &a, UMath::Vector3 &result) {
-    float rlen = VU0_rsqrt(VU0_v3lengthsquare(a));
+    float lensq = VU0_v3lengthsquare(a);
+    float rlen = 0.0f;
+    if (lensq > UMath::Epsilon) {
+        rlen = VU0_rsqrt(lensq);
+    }
     VU0_v3scale(a, rlen, result);
 }
 
@@ -77,9 +81,9 @@ inline void VU0_v4scale(const UMath::Vector4 &a, const float scaleby, UMath::Vec
 
 // Decl: 269
 inline void VU0_v3scaleadd(const UMath::Vector3 &a, const float scaleby, const UMath::Vector3 &b, UMath::Vector3 &result) {
-    result.x = a.x + b.x * scaleby;
-    result.y = a.y + b.y * scaleby;
-    result.z = a.z + b.z * scaleby;
+    result.x = b.x + a.x * scaleby;
+    result.y = b.y + a.y * scaleby;
+    result.z = b.z + a.z * scaleby;
 }
 
 // Decl: Carbon: UVectorMathCPU.hpp: 285
@@ -164,13 +168,18 @@ inline float VU0_v4lengthsquarexyz(const UMath::Vector4 &a) {
 }
 
 // Decl: 420
-inline float VU0_sqrt(const float a) {
 #ifdef EA_PLATFORM_XENON
+inline float VU0_sqrt(const float a) {
     return __fsqrts(a);
-#else
-    // TODO
-#endif
 }
+#endif
+
+#ifdef EA_PLATFORM_WIN32
+inline float VU0_rsqrt(const float a) {
+    float s = VU0_sqrt(a);
+    return s != 0.0f ? 1.0f / s : 0.0f;
+}
+#endif
 
 // Decl: 487
 inline void VU0_MATRIX3x4_vect3mult(const UMath::Vector3 &v, const UMath::Matrix4 &m, UMath::Vector3 &result) {
