@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "number": 1,
+   "title": "Local build scripts for the PC target on Windows",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/1",
+   "merged_at": "2026-12-12T19:39:34Z",
+   "merge_commit": "0766248a",
+   "parent_commit": "80993f35"
+  },
+  {
+   "number": 2,
+   "title": "Match three car physics functions on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/2",
+   "merged_at": "2026-12-12T19:39:51Z",
+   "merge_commit": "5b593356",
+   "parent_commit": "0766248a"
+  },
+  {
+   "number": 3,
+   "title": "Per-area PC progress tool",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/3",
+   "merged_at": "2026-12-12T20:30:10Z",
+   "merge_commit": "f03718a1",
+   "parent_commit": "5b593356"
+  },
+  {
+   "number": 4,
+   "title": "Match AIVehicle::OnReverse and UpdateRoadNavInfo (PC)",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/4",
+   "merged_at": "2026-12-12T20:30:14Z",
+   "merge_commit": "ee3c86c0",
+   "parent_commit": "f03718a1"
+  },
+  {
+   "number": 5,
+   "title": "Add progress snapshot",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/5",
+   "merged_at": "2026-12-12T20:44:40Z",
+   "merge_commit": "79a46b5f",
+   "parent_commit": "ee3c86c0"
+  },
+  {
+   "number": 6,
+   "title": "Fix PC vector math headers",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/6",
+   "merged_at": "2026-12-12T22:01:03Z",
+   "merge_commit": "ef0cb3bf",
+   "parent_commit": "79a46b5f"
+  },
+  {
+   "number": 8,
+   "title": "Add progress snapshot",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/8",
+   "merged_at": "2026-12-12T22:06:50Z",
+   "merge_commit": "3dedb429",
+   "parent_commit": "ef0cb3bf"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Made by",
+   "value": "tools/pr_progress.py"
+  }
+ ]
+}
