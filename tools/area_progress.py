@@ -130,7 +130,8 @@ def main():
 
 
 def update_history(commit, areas, meta):
-    sha, date = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cI", commit], text=True).split()
+    sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short=8", commit], text=True).strip()
+    date = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", commit], text=True).strip()
     date = datetime.fromisoformat(date).astimezone(timezone.utc).isoformat(timespec="seconds")
     path = ROOT / "progress/history.json"
     rows = json.load(open(path))["rows"] if path.exists() else []
