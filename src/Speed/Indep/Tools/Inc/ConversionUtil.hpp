@@ -79,7 +79,7 @@ inline float FTLB2HP(const float _ftlb, const float _rpm) {
 }
 
 inline Hp NM2HP(const Nm _nm, const Rpm _rpm) {
-    return _nm * 0.7376f * _rpm / 5252.0f;
+    return FTLB2HP(_nm * 0.7376f, _rpm);
 }
 
 inline Mps KPH2MPS(const float _kph_) {
