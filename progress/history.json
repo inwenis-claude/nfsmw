@@ -1,0 +1,436 @@
+{
+ "rows": [
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Car behaviour (physics)",
+   "bytes": 302697,
+   "matched_bytes": 43080,
+   "functions": 4237,
+   "matched_functions": 438,
+   "matched_pct": 14.2
+  },
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Car looks",
+   "bytes": 146803,
+   "matched_bytes": 13954,
+   "functions": 1375,
+   "matched_functions": 165,
+   "matched_pct": 9.5
+  },
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Map and streets",
+   "bytes": 231874,
+   "matched_bytes": 38105,
+   "functions": 2935,
+   "matched_functions": 359,
+   "matched_pct": 16.4
+  },
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Not yet placed in a source file",
+   "bytes": 864592,
+   "matched_bytes": 0,
+   "functions": 6739,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Opponent racers",
+   "bytes": 95889,
+   "matched_bytes": 20500,
+   "functions": 1702,
+   "matched_functions": 251,
+   "matched_pct": 21.4
+  },
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Rest of the game",
+   "bytes": 2504401,
+   "matched_bytes": 149333,
+   "functions": 28625,
+   "matched_functions": 1605,
+   "matched_pct": 6.0
+  },
+  {
+   "date": "2026-09-14T01:21:44+00:00",
+   "commit": "f5c64fd9",
+   "area": "Traffic cars",
+   "bytes": 37708,
+   "matched_bytes": 6466,
+   "functions": 513,
+   "matched_functions": 101,
+   "matched_pct": 17.1
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Car behaviour (physics)",
+   "bytes": 302697,
+   "matched_bytes": 43080,
+   "functions": 4237,
+   "matched_functions": 438,
+   "matched_pct": 14.2
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Car looks",
+   "bytes": 146803,
+   "matched_bytes": 13954,
+   "functions": 1375,
+   "matched_functions": 165,
+   "matched_pct": 9.5
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Map and streets",
+   "bytes": 231874,
+   "matched_bytes": 38160,
+   "functions": 2935,
+   "matched_functions": 360,
+   "matched_pct": 16.5
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Not yet placed in a source file",
+   "bytes": 864592,
+   "matched_bytes": 0,
+   "functions": 6739,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Opponent racers",
+   "bytes": 95889,
+   "matched_bytes": 20810,
+   "functions": 1702,
+   "matched_functions": 252,
+   "matched_pct": 21.7
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Rest of the game",
+   "bytes": 2504427,
+   "matched_bytes": 211802,
+   "functions": 28633,
+   "matched_functions": 2691,
+   "matched_pct": 8.5
+  },
+  {
+   "date": "2026-09-21T00:46:07+00:00",
+   "commit": "32eaeff9",
+   "area": "Traffic cars",
+   "bytes": 37708,
+   "matched_bytes": 6466,
+   "functions": 513,
+   "matched_functions": 101,
+   "matched_pct": 17.1
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 55775,
+   "functions": 4246,
+   "matched_functions": 479,
+   "matched_pct": 18.4
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 47452,
+   "functions": 2994,
+   "matched_functions": 410,
+   "matched_pct": 20.2
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 26524,
+   "functions": 1649,
+   "matched_functions": 330,
+   "matched_pct": 27.8
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Rest of the game",
+   "bytes": 2537558,
+   "matched_bytes": 438851,
+   "functions": 28972,
+   "matched_functions": 5396,
+   "matched_pct": 17.3
+  },
+  {
+   "date": "2026-09-27T22:48:45+00:00",
+   "commit": "c9aedd44",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8674,
+   "functions": 515,
+   "matched_functions": 137,
+   "matched_pct": 24.6
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 55775,
+   "functions": 4246,
+   "matched_functions": 479,
+   "matched_pct": 18.4
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 47910,
+   "functions": 2994,
+   "matched_functions": 413,
+   "matched_pct": 20.4
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 26524,
+   "functions": 1649,
+   "matched_functions": 330,
+   "matched_pct": 27.8
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Rest of the game",
+   "bytes": 2537558,
+   "matched_bytes": 438851,
+   "functions": 28972,
+   "matched_functions": 5396,
+   "matched_pct": 17.3
+  },
+  {
+   "date": "2026-10-02T20:27:22+00:00",
+   "commit": "1f2cdd79",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8674,
+   "functions": 515,
+   "matched_functions": 137,
+   "matched_pct": 24.6
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 55775,
+   "functions": 4246,
+   "matched_functions": 479,
+   "matched_pct": 18.4
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 47910,
+   "functions": 2994,
+   "matched_functions": 413,
+   "matched_pct": 20.4
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 26554,
+   "functions": 1649,
+   "matched_functions": 331,
+   "matched_pct": 27.8
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 445480,
+   "functions": 28967,
+   "matched_functions": 5430,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-10-09T23:49:08+00:00",
+   "commit": "d1f7e2e5",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8674,
+   "functions": 515,
+   "matched_functions": 137,
+   "matched_pct": 24.6
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 55882,
+   "functions": 4246,
+   "matched_functions": 482,
+   "matched_pct": 18.4
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 47910,
+   "functions": 2994,
+   "matched_functions": 413,
+   "matched_pct": 20.4
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 26554,
+   "functions": 1649,
+   "matched_functions": 331,
+   "matched_pct": 27.8
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 445480,
+   "functions": 28967,
+   "matched_functions": 5430,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-12T19:39:50+00:00",
+   "commit": "5b593356",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8674,
+   "functions": 515,
+   "matched_functions": 137,
+   "matched_pct": 24.6
+  }
+ ],
+ "meta": [
+  {
+   "label": "area_progress.py",
+   "value": "#!/usr/bin/env python3\n\"\"\"Per-source-file and per-area match progress from a report.json.\n\nobjdiff reports per jumbo unit (SourceLists/z*.cpp). Each jumbo unit compiles its .cpp\nfiles in include order, so functions sit in the exe in file order. Named functions whose\ndefinition is found in exactly one included file anchor that file; every other function\ngoes to the nearest anchor before it, or to the unit's first file (file attribution is an\nestimate). A unit whose SourceList includes no .cpp/.c file is reported as \"<unit> (file\nunknown)\". Units outside SourceLists are reported as not yet placed in a source file.\n\nUsage: tools/area_progress.py OUT_DIR [report.json [COMMIT]]\nWrites OUT_DIR/areas.json and OUT_DIR/files.json as {rows, meta}.\nWith COMMIT, also replaces that commit's rows in progress/history.json: one row per area,\ndated with the commit's committer date. Files are always anchored with the current source\ntree, so the area split of an old report is an estimate.\n\"\"\"\nimport json\nimport re\nimport subprocess\nimport sys\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nSRC = ROOT / \"src\"\n\n# The first area with a prefix that is a substring of the file path (relative to the Src/\n# folder when it has one) wins.\nAREAS = [\n    (\"Traffic cars\", [\"AI/Activities/AITrafficManager\", \"AI/Actions/AIActionTraffic\",\n                      \"AI/Common/AIVehicleTraffic\", \"Physics/Behaviors/SuspensionTraffic\",\n                      \"Physics/Behaviors/EngineTraffic\"]),\n    (\"Opponent racers\", [\"AI/Actions/AIActionRace\", \"AI/Common/AIVehicleRacecar\",\n                         \"AI/Common/AIVehicle.cpp\", \"AI/Common/AISteer\", \"AI/Common/AITarget\",\n                         \"AI/Common/AIAction.cpp\", \"AI/Common/AIGoal\", \"AI/Common/AIMath\",\n                         \"AI/Common/AdaptivePIDController\", \"AI/Actions/AIActionGetUnstuck\",\n                         \"AI/Actions/AIActionAirborne\", \"AI/Actions/AIActionTooDamaged\",\n                         \"AI/Actions/AIActionNone\", \"AI/Common/AISpawnManager\"]),\n    (\"Car looks\", [\"World/CarRender\", \"World/CarRenderConn\", \"World/VehicleRenderConn\",\n                   \"World/CarLoader\", \"World/CarSkin\", \"World/CarInfo\", \"World/CarPartNames\",\n                   \"World/VehicleFX\", \"World/VehiclePartDamage\", \"World/VehicleFragmentConn\",\n                   \"Physics/Behaviors/DrawVehicle\", \"Physics/Behaviors/DrawCar\", \"World/Skids\"]),\n    (\"Car behaviour (physics)\", [\"Physics/\", \"zDynamics\"]),\n    (\"Map and streets\", [\"World/Common/\", \"World/Track\", \"World/Scenery\", \"World/VisibleSection\",\n                         \"World/WorldConn\", \"World/DamageZones\", \"World/WorldModel\",\n                         \"World/SpaceNode\", \"AI/Gps\"]),\n]\nUNASSIGNED = \"Not yet placed in a source file\"\nOTHER = \"Rest of the game\"\n\n\ndef area_of(path):\n    for name, prefixes in AREAS:\n        if any(p in path for p in prefixes):\n            return name\n    return OTHER\n\n\ndef includes(unit):\n    f = SRC / \"Speed/Indep/SourceLists\" / (unit + \".cpp\")\n    if not f.exists():\n        return []\n    return re.findall(r'^\\s*#\\s*include\\s+\"((?:Speed|Libs)/[^\"]+\\.(?:cpp|c))\"', f.read_text(errors=\"ignore\"), re.M)\n\n\ndef qualified(fn):\n    d = fn.get(\"metadata\", {}).get(\"demangled_name\") or fn[\"name\"]\n    m = re.search(r\"((?:\\w+::)+~?\\w+)\\s*\\(\", d)\n    return m.group(1) if m else None\n\n\ndef in_namespace(text, q):\n    \"\"\"Defined namespace-style, as `namespace Math { void PredictPosition(`.\"\"\"\n    ns, _, fn = q.rpartition(\"::\")\n    return bool(re.search(r\"namespace\\s+\" + ns.rsplit(\"::\", 1)[-1] + r\"\\b\", text)\n                and re.search(r\"\\b\" + re.escape(fn) + r\"\\s*\\(\", text))\n\n\ndef main():\n    out = Path(sys.argv[1])\n    report_path = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / \"build/SPEED_EXE_1_3/report.json\")\n    report = json.load(open(report_path))\n    files = {}\n    for unit in report[\"units\"]:\n        fns = unit.get(\"functions\", [])\n        name = unit[\"name\"].removeprefix(\"main/\")\n        if not fns:\n            continue\n        if not name.startswith(\"Speed/\"):\n            keys = [UNASSIGNED] * len(fns)\n        else:\n            short = name.rsplit(\"/\", 1)[1]\n            inc = includes(short)\n            texts = {p.split(\"/Src/\", 1)[-1]: (SRC / p).read_text(errors=\"ignore\") if (SRC / p).exists() else \"\" for p in inc}\n            keys, cur = [], next(iter(texts), short + \" (file unknown)\")\n            for fn in fns:\n                q = qualified(fn)\n                if q:\n                    hits = [p for p, t in texts.items() if in_namespace(t, q)] or \\\n                           [p for p, t in texts.items() if q + \"(\" in t]\n                    if len(hits) == 1:\n                        cur = hits[0]\n                keys.append(cur)\n        for fn, key in zip(fns, keys):\n            size = int(fn.get(\"size\", 0))\n            done = fn.get(\"fuzzy_match_percent\", 0) == 100.0\n            e = files.setdefault(key, {\"file\": key, \"unit\": name, \"area\": UNASSIGNED if key == UNASSIGNED else area_of(key),\n                                       \"bytes\": 0, \"matched_bytes\": 0, \"functions\": 0, \"matched_functions\": 0})\n            e[\"bytes\"] += size\n            e[\"functions\"] += 1\n            if done:\n                e[\"matched_bytes\"] += size\n                e[\"matched_functions\"] += 1\n    areas = {}\n    for e in files.values():\n        a = areas.setdefault(e[\"area\"], {\"area\": e[\"area\"], \"bytes\": 0, \"matched_bytes\": 0, \"functions\": 0, \"matched_functions\": 0})\n        for k in (\"bytes\", \"matched_bytes\", \"functions\", \"matched_functions\"):\n            a[k] += e[k]\n    meta = [{\"label\": \"area_progress.py\", \"value\": Path(__file__).read_text(), \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Input\", \"value\": report_path.name},\n            {\"label\": \"Generated\", \"value\": datetime.now(timezone.utc).isoformat(timespec=\"seconds\")}]\n    for name, rows in ((\"areas\", areas.values()), (\"files\", files.values())):\n        rows = sorted(rows, key=lambda r: -r[\"bytes\"])\n        for r in rows:\n            r[\"remaining_bytes\"] = r[\"bytes\"] - r[\"matched_bytes\"]\n            r[\"matched_pct\"] = round(100 * r[\"matched_bytes\"] / r[\"bytes\"], 1) if r[\"bytes\"] else 0.0\n        (out / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n        if name == \"areas\" and len(sys.argv) > 3:\n            update_history(sys.argv[3], rows, meta)\n\n\ndef update_history(commit, areas, meta):\n    sha, date = subprocess.check_output([\"git\", \"-C\", str(ROOT), \"log\", \"-1\", \"--format=%h %cI\", commit], text=True).split()\n    date = datetime.fromisoformat(date).astimezone(timezone.utc).isoformat(timespec=\"seconds\")\n    path = ROOT / \"progress/history.json\"\n    rows = json.load(open(path))[\"rows\"] if path.exists() else []\n    rows = [r for r in rows if r[\"commit\"] != sha]\n    rows += [{\"date\": date, \"commit\": sha, **{k: a[k] for k in (\"area\", \"bytes\", \"matched_bytes\", \"functions\", \"matched_functions\", \"matched_pct\")}} for a in areas]\n    rows.sort(key=lambda r: (r[\"date\"], r[\"area\"]))\n    path.parent.mkdir(exist_ok=True)\n    path.write_text(json.dumps({\"rows\": rows, \"meta\": meta[:1] + [{\"label\": \"Rows\", \"value\": \"one per snapshot and area\"}]}, indent=1))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Rows",
+   "value": "one per snapshot and area"
+  }
+ ]
+}
