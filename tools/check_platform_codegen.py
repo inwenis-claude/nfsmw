@@ -2,11 +2,12 @@
 """Compare per-function codegen of GameCube and PS2 builds between a git ref and the working tree.
 
 Compiles one unit with each platform's compiler (no original game files needed) and reports
-which functions' machine code (bytes plus relocations) differs. Exit code 1 if any differs.
+which functions' machine code (bytes plus relocations) differs. Only functions are compared, not data. Exit code 1 if any differs.
 
     python tools/check_platform_codegen.py <base-ref> [unit ...]
     default unit: Speed/Indep/SourceLists/zPhysicsBehaviors.cpp  (path relative to src/)
 """
+import bisect
 import hashlib
 import json
 import os
@@ -60,6 +61,8 @@ def function_hashes(path: Path) -> dict:
     """Map function symbol name -> digest of its bytes and relocations."""
     d = path.read_bytes()
     e = "<" if d[5] == 1 else ">"
+    machine, = struct.unpack_from(e + "H", d, 0x12)
+    mips, ppc = machine == 8, machine == 20
     shoff, = struct.unpack_from(e + "I", d, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from(e + "HHH", d, 0x2E)
     secs = [struct.unpack_from(e + "10I", d, shoff + i * shentsize) for i in range(shnum)]
@@ -68,8 +71,7 @@ def function_hashes(path: Path) -> dict:
     def cstr(off):
         return d[off:d.index(b"\0", off)].decode()
 
-    strtab_off = secs[shstrndx][4]
-    names = [cstr(strtab_off + s[0]) for s in secs]
+    names = [cstr(secs[shstrndx][4] + s[0]) for s in secs]
     symtab = next(i for i, s in enumerate(secs) if s[1] == 2)
     sym_str = secs[secs[symtab][6]][4]
     syms = []
@@ -80,66 +82,88 @@ def function_hashes(path: Path) -> dict:
     starts = {}  # section index -> sorted symbol offsets, to find where an unsized label's data ends
     for _, value, _, _, _, shndx in syms:
         starts.setdefault(shndx, set()).add(value)
+    starts = {sh: sorted(v) for sh, v in starts.items()}
 
-    reloc_at = {}  # section index -> offsets that carry a relocation
-    for s in secs:
-        if s[1] in (9, 4):
-            step = 8 if s[1] == 9 else 12
-            for off in range(s[4], s[4] + s[5], step):
-                reloc_at.setdefault(s[7], []).append(struct.unpack_from(e + "I", d, off)[0])
+    def data_end(shndx, off):  # where the data at `off` ends: the next symbol or the end of the section
+        i = bisect.bisect_right(starts[shndx], off)
+        return starts[shndx][i] if i < len(starts[shndx]) else secs[shndx][5]
 
-    def target(idx):
-        name, value, size, typ, _, shndx = syms[idx]
-        if typ == 3:  # section symbol
-            return names[shndx]
-        if 0 < shndx < shnum and secs[shndx][1] == 1 and not secs[shndx][2] & 4:
-            # initialised data: compare its content, not its (renumbered) label
-            end = value + size if size else min([v for v in starts[shndx] if v > value] + [secs[shndx][5]])
-            o = secs[shndx][4]
-            if not any(value <= r < end for r in reloc_at.get(shndx, [])):  # e.g. vtables hold code offsets
-                return hashlib.sha1(d[o + value:o + end]).hexdigest()
-        return name
-
-    funcs = sorted((v, n, sh) for n, v, sz, t, _, sh in syms if t == 2 and sz and 0 < sh < shnum)
-    mips = struct.unpack_from(e + "H", d, 0x12)[0] == 8
-    masked = {}  # absolute file offset of a MIPS word -> mask of the bits that hold a code offset
-
-    def locate(shndx, off):  # position inside an executable section as function+offset
-        v, n, _ = max([f for f in funcs if f[2] == shndx and f[0] <= off], default=(0, names[shndx], 0))
-        return f"{n}+{off - v}"
-
-    relocs = {}  # section index -> [[offset, type, target, addend]]
+    # all relocations, sorted by offset: section index -> [(offset, type, symbol index, RELA addend)]
+    raw = {}
     for s in secs:
         if s[1] in (9, 4):  # SHT_REL / SHT_RELA
             step = 8 if s[1] == 9 else 12
-            hi = {}  # symbol -> (reloc entry, immediate) of the last HI16 waiting for its LO16
             for off in range(s[4], s[4] + s[5], step):
                 r_off, info, *rest = struct.unpack_from(e + ("2I" if s[1] == 9 else "2Ii"), d, off)
-                typ, sym = info & 0xFF, info >> 8
-                addend = rest[0] if rest else 0
-                entry = [r_off, typ, target(sym), addend]
-                relocs.setdefault(s[7], []).append(entry)
-                if not mips and typ in (10, 11):  # R_PPC_REL24 / REL14: the assembler also left a displacement in the word
-                    masked[secs[s[7]][4] + r_off] = 0x3FFFFFC if typ == 10 else 0xFFFC
-                if syms[sym][3] != 3 or not secs[syms[sym][5]][2] & 4:
+                raw.setdefault(s[7], []).append((r_off, info & 0xFF, info >> 8, rest[0] if rest else 0))
+    for lst in raw.values():
+        lst.sort()
+    reloc_offs = {sh: [r[0] for r in lst] for sh, lst in raw.items()}
+
+    def is_code(shndx):
+        return 0 < shndx < shnum and secs[shndx][2] & 4
+
+    def has_content(shndx):  # initialised data: PROGBITS, not code
+        return 0 < shndx < shnum and secs[shndx][1] == 1 and not is_code(shndx)
+
+    def content(shndx, start, end):
+        """Hash of data[start:end] of a section, or None if it holds relocations (e.g. vtables)."""
+        offs = reloc_offs.get(shndx, [])
+        if bisect.bisect_left(offs, end) > bisect.bisect_left(offs, start):
+            return None
+        o = secs[shndx][4]
+        return hashlib.sha1(d[o + start:o + end]).hexdigest()
+
+    def label(shndx, off, name):
+        """Name an address inside a section by what is there, not by where it is."""
+        if is_code(shndx):  # code offsets shift when other functions change size
+            i = bisect.bisect_right(func_starts.get(shndx, []), off)
+            v, n = funcs_by_sec[shndx][i - 1] if i else (0, names[shndx])
+            return f"{n}+{off - v}"
+        if has_content(shndx):  # constant pools are renumbered and moved when one constant changes
+            return content(shndx, off, data_end(shndx, off)) or f"{name}+{off}"
+        return f"{name}+{off}"
+
+    def target(idx):
+        name, value, size, typ, _, shndx = syms[idx]
+        if typ == 3:  # section symbol: needs the offset, see label()
+            return names[shndx]
+        if has_content(shndx) and name.startswith(("@", "$LC", ".L")):  # compiler generated constant
+            return content(shndx, value, value + size if size else data_end(shndx, value)) or name
+        return name
+
+    funcs_by_sec = {}  # code section index -> [(offset, function name)] sorted by offset
+    for v, n, sh in sorted((v, n, sh) for n, v, sz, t, _, sh in syms if t == 2 and sz and 0 < sh < shnum):
+        funcs_by_sec.setdefault(sh, []).append((v, n))
+    func_starts = {sh: [f[0] for f in fl] for sh, fl in funcs_by_sec.items()}
+    masked = {}  # absolute file offset of a word -> mask of the bits that hold an address offset
+    relocs = {}  # section index -> [[offset, type, target, addend]]
+    for sec, lst in raw.items():
+        hi = {}  # symbol -> (HI16 entry, its immediate)
+        for r_off, typ, sym, addend in lst:
+            entry = [r_off, typ, target(sym), addend]
+            relocs.setdefault(sec, []).append(entry)
+            word_at = secs[sec][4] + r_off
+            if ppc and typ in (10, 11):  # R_PPC_REL24 / REL14: the assembler also left a displacement in the word
+                masked[word_at] = 0x3FFFFFC if typ == 10 else 0xFFFC
+            if syms[sym][3] != 3:
+                continue
+            code = syms[sym][5]
+            name = names[code]
+            if mips and typ in (4, 5, 6, 7):  # R_MIPS_26 / HI16 / LO16 / GPREL16: the addend lives in the instruction
+                mask = 0x3FFFFFF if typ == 4 else 0xFFFF
+                imm = struct.unpack_from(e + "I", d, word_at)[0] & mask
+                masked[word_at] = mask
+                if typ == 5:  # the LO16 after it names the exact spot
+                    hi[sym] = (entry, imm)
                     continue
-                # Reference into an executable section: code offsets shift when other functions change size,
-                # so name the function (and offset in it) that is referenced instead.
-                code = syms[sym][5]
-                word_at = secs[s[7]][4] + r_off
-                if mips and typ in (4, 5, 6):  # R_MIPS_26 / HI16 / LO16: the addend lives in the instruction
-                    mask = 0x3FFFFFF if typ == 4 else 0xFFFF
-                    imm = struct.unpack_from(e + "I", d, word_at)[0] & mask
-                    masked[word_at] = mask
-                    if typ == 4:
-                        entry[2:] = [locate(code, imm << 2), 0]
-                    elif typ == 5:
-                        hi[sym] = (entry, imm)
-                    elif sym in hi:  # the pair gives the full 32 bit offset
-                        hi_entry, hi_imm = hi.pop(sym)
-                        entry[2:] = hi_entry[2:] = [locate(code, (hi_imm << 16) + (imm ^ 0x8000) - 0x8000), 0]
-                elif not mips:
-                    entry[2:] = [locate(code, addend), 0]
+                off = imm << 2 if typ == 4 else (imm ^ 0x8000) - 0x8000
+                if typ == 6 and sym in hi:
+                    off += hi[sym][1] << 16
+                    hi[sym][0][2:] = [label(code, off, name), 0]
+                entry[2:] = [label(code, off, name), 0]
+            elif ppc:
+                entry[2:] = [label(code, addend, name), 0]
 
     out = {}
     for name, value, size, typ, _, shndx in syms:
@@ -165,7 +189,8 @@ def main():
         run([sys.executable, "tools/download_tool.py", "compilers", str(COMPILERS), "--tag", "20260903"], ROOT,
             check=True)
     changed_any = False
-    with tempfile.TemporaryDirectory(prefix="codegen-base-", dir=ROOT / BUILD.parent) as tmp:
+    (ROOT / BUILD.parent).mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="codegen-base-", dir=ROOT / BUILD.parent, ignore_cleanup_errors=True) as tmp:
         base_tree = Path(tmp)
         archive = subprocess.run(["git", "archive", base], cwd=ROOT, capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", str(base_tree)], input=archive, check=True)
