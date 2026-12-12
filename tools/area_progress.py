@@ -4,7 +4,8 @@
 objdiff reports per jumbo unit (SourceLists/z*.cpp). Each jumbo unit compiles its .cpp
 files in include order, so functions sit in the exe in file order. Named functions whose
 definition is found in exactly one included file anchor that file; every other function
-goes to the nearest anchor before it (file attribution is an estimate).
+goes to the nearest anchor before it, or to the unit's first file (file attribution is an
+estimate). Units outside SourceLists are reported as not yet placed in a source file.
 
 Usage: tools/area_progress.py OUT_DIR [build/SPEED_EXE_1_3/report.json]
 Writes OUT_DIR/areas.json and OUT_DIR/files.json as {rows, meta}.
@@ -36,7 +37,7 @@ AREAS = [
     ("Car behaviour (physics)", ["Physics/", "zDynamics"]),
     ("Map and streets", ["World/Common/", "World/Track", "World/Scenery", "World/VisibleSection",
                          "World/WorldConn", "World/DamageZones", "World/WorldModel",
-                         "World/SpaceNode", "AI/Gps", "zWorld2"]),
+                         "World/SpaceNode", "AI/Gps"]),
 ]
 UNASSIGNED = "Not yet placed in a source file"
 OTHER = "Rest of the game"
@@ -62,6 +63,13 @@ def qualified(fn):
     return m.group(1) if m else None
 
 
+def in_namespace(text, q):
+    """Defined namespace-style, as `namespace Math { void PredictPosition(`."""
+    ns, _, fn = q.rpartition("::")
+    return bool(re.search(r"namespace\s+" + ns.rsplit("::", 1)[-1] + r"\b", text)
+                and re.search(r"\b" + re.escape(fn) + r"\s*\(", text))
+
+
 def main():
     out = Path(sys.argv[1])
     report_path = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "build/SPEED_EXE_1_3/report.json")
@@ -78,11 +86,12 @@ def main():
             short = name.rsplit("/", 1)[1]
             inc = includes(short)
             texts = {p.split("/Src/", 1)[1]: (SRC / p).read_text(errors="ignore") if (SRC / p).exists() else "" for p in inc}
-            keys, cur = [], short + " (file unknown)"
+            keys, cur = [], next(iter(texts), short + " (file unknown)")
             for fn in fns:
                 q = qualified(fn)
                 if q:
-                    hits = [p for p, t in texts.items() if q + "(" in t]
+                    hits = [p for p, t in texts.items() if in_namespace(t, q)] or \
+                           [p for p, t in texts.items() if q + "(" in t]
                     if len(hits) == 1:
                         cur = hits[0]
                 keys.append(cur)
