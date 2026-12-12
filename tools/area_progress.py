@@ -5,13 +5,18 @@ objdiff reports per jumbo unit (SourceLists/z*.cpp). Each jumbo unit compiles it
 files in include order, so functions sit in the exe in file order. Named functions whose
 definition is found in exactly one included file anchor that file; every other function
 goes to the nearest anchor before it, or to the unit's first file (file attribution is an
-estimate). Units outside SourceLists are reported as not yet placed in a source file.
+estimate). A unit whose SourceList includes no .cpp/.c file is reported as "<unit> (file
+unknown)". Units outside SourceLists are reported as not yet placed in a source file.
 
-Usage: tools/area_progress.py OUT_DIR [build/SPEED_EXE_1_3/report.json]
+Usage: tools/area_progress.py OUT_DIR [report.json [COMMIT]]
 Writes OUT_DIR/areas.json and OUT_DIR/files.json as {rows, meta}.
+With COMMIT, also replaces that commit's rows in progress/history.json: one row per area,
+dated with the commit's committer date. Files are always anchored with the current source
+tree, so the area split of an old report is an estimate.
 """
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,7 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
-# First matching prefix (path relative to src/Speed/Indep/Src/) wins.
+# The first area with a prefix that is a substring of the file path (relative to the Src/
+# folder when it has one) wins.
 AREAS = [
     ("Traffic cars", ["AI/Activities/AITrafficManager", "AI/Actions/AIActionTraffic",
                       "AI/Common/AIVehicleTraffic", "Physics/Behaviors/SuspensionTraffic",
@@ -54,7 +60,7 @@ def includes(unit):
     f = SRC / "Speed/Indep/SourceLists" / (unit + ".cpp")
     if not f.exists():
         return []
-    return re.findall(r'#include "(Speed/\w+/Src/[^"]+\.cpp)"', f.read_text(errors="ignore"))
+    return re.findall(r'^\s*#\s*include\s+"((?:Speed|Libs)/[^"]+\.(?:cpp|c))"', f.read_text(errors="ignore"), re.M)
 
 
 def qualified(fn):
@@ -85,7 +91,7 @@ def main():
         else:
             short = name.rsplit("/", 1)[1]
             inc = includes(short)
-            texts = {p.split("/Src/", 1)[1]: (SRC / p).read_text(errors="ignore") if (SRC / p).exists() else "" for p in inc}
+            texts = {p.split("/Src/", 1)[-1]: (SRC / p).read_text(errors="ignore") if (SRC / p).exists() else "" for p in inc}
             keys, cur = [], next(iter(texts), short + " (file unknown)")
             for fn in fns:
                 q = qualified(fn)
@@ -119,6 +125,20 @@ def main():
             r["remaining_bytes"] = r["bytes"] - r["matched_bytes"]
             r["matched_pct"] = round(100 * r["matched_bytes"] / r["bytes"], 1) if r["bytes"] else 0.0
         (out / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, indent=1))
+        if name == "areas" and len(sys.argv) > 3:
+            update_history(sys.argv[3], rows, meta)
+
+
+def update_history(commit, areas, meta):
+    sha, date = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%h %cI", commit], text=True).split()
+    date = datetime.fromisoformat(date).astimezone(timezone.utc).isoformat(timespec="seconds")
+    path = ROOT / "progress/history.json"
+    rows = json.load(open(path))["rows"] if path.exists() else []
+    rows = [r for r in rows if r["commit"] != sha]
+    rows += [{"date": date, "commit": sha, **{k: a[k] for k in ("area", "bytes", "matched_bytes", "functions", "matched_functions", "matched_pct")}} for a in areas]
+    rows.sort(key=lambda r: (r["date"], r["area"]))
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"rows": rows, "meta": meta[:1] + [{"label": "Rows", "value": "one per snapshot and area"}]}, indent=1))
 
 
 if __name__ == "__main__":
