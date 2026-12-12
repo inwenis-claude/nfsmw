@@ -95,6 +95,12 @@ void VU0_MATRIX4_mult(const UMath::Matrix4 &m1, const UMath::Matrix4 &m2, UMath:
 }
 #endif
 
+#ifdef EA_PLATFORM_WIN32
+float VU0_sqrt(const float a) {
+    return sqrtf(a);
+}
+#endif
+
 // Decl: Carbon: UVectorMath.cpp: 4934, GC MW: UVectorMath.cpp: 4935, PS2 MW: UVectorMath.cpp: 4936
 float VU0_Atan2(const float opposite, const float adjacent) {
     float x = UMath::Epsilon < VU0_fabs(adjacent) ? adjacent : 0.0f;

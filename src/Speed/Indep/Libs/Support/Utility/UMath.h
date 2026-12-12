@@ -7,6 +7,11 @@
 // #include "UEALibs.hpp"
 #include "UTypes.h"
 
+// needed by the vector math headers below
+namespace UMath {
+const float Epsilon = 0.000001f; // size: 0x4, Decl: UMath.h:22
+}
+
 #ifdef EA_PLATFORM_PLAYSTATION2
 #include "UVectorMath.hpp"
 #elif defined(EA_PLATFORM_GAMECUBE) && !GAMECUBE_USE_CPU
@@ -26,7 +31,6 @@ const float PI = MATH_PI;           // size: 0x4, Decl: UMath.h:15
 const float OOPI = 1.0f / PI;       // size: 0x4, Decl: UMath.h:16
 const float TWOPI = 2 * PI;         // size: 0x4, Decl: UMath.h:18
 const float OOTWOPI = 1.0f / TWOPI; // size: 0x4, Decl: UMath.h:19
-const float Epsilon = 0.000001f;    // size: 0x4, Decl: UMath.h:22
 }; // namespace UMath
 
 // TODO are these in the namespace?
