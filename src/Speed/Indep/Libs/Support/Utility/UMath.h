@@ -9,7 +9,7 @@
 
 // needed by the vector math headers below
 namespace UMath {
-const float Epsilon = 0.000001f; // size: 0x4
+const float Epsilon = 0.000001f; // size: 0x4, Decl: UMath.h:22
 }
 
 #ifdef EA_PLATFORM_PLAYSTATION2
