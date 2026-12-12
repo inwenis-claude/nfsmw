@@ -126,10 +126,10 @@ def main():
             r["matched_pct"] = round(100 * r["matched_bytes"] / r["bytes"], 1) if r["bytes"] else 0.0
         (out / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, indent=1))
         if name == "areas" and len(sys.argv) > 3:
-            update_history(sys.argv[3], rows, meta)
+            update_history(sys.argv[3], rows)
 
 
-def update_history(commit, areas, meta):
+def update_history(commit, areas):
     sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short=8", commit], text=True).strip()
     date = subprocess.check_output(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", commit], text=True).strip()
     date = datetime.fromisoformat(date).astimezone(timezone.utc).isoformat(timespec="seconds")
@@ -139,7 +139,7 @@ def update_history(commit, areas, meta):
     rows += [{"date": date, "commit": sha, **{k: a[k] for k in ("area", "bytes", "matched_bytes", "functions", "matched_functions", "matched_pct")}} for a in areas]
     rows.sort(key=lambda r: (r["date"], r["area"]))
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"rows": rows, "meta": meta[:1] + [{"label": "Rows", "value": "one per snapshot and area"}]}, indent=1))
+    path.write_text(json.dumps({"rows": rows, "meta": [{"label": "Made by", "value": Path(__file__).resolve().relative_to(ROOT).as_posix()}]}, indent=1))
 
 
 if __name__ == "__main__":
