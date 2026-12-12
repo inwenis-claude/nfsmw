@@ -120,7 +120,7 @@ def function_hashes(path: Path) -> dict:
             i = bisect.bisect_right(func_starts.get(shndx, []), off)
             v, n = funcs_by_sec[shndx][i - 1] if i else (0, names[shndx])
             return f"{n}+{off - v}"
-        if has_content(shndx):  # constant pools are renumbered and moved when one constant changes
+        if has_content(shndx) and not secs[shndx][2] & 1:  # read-only pools are renumbered and moved when one constant changes
             return content(shndx, off, data_end(shndx, off)) or f"{name}+{off}"
         return f"{name}+{off}"
 
@@ -139,7 +139,7 @@ def function_hashes(path: Path) -> dict:
     masked = {}  # absolute file offset of a word -> mask of the bits that hold an address offset
     relocs = {}  # section index -> [[offset, type, target, addend]]
     for sec, lst in raw.items():
-        hi = {}  # symbol -> (HI16 entry, its immediate)
+        pending = {}  # symbol -> [(HI16 entry, its immediate, its word offset)] waiting for their LO16
         for r_off, typ, sym, addend in lst:
             entry = [r_off, typ, target(sym), addend]
             relocs.setdefault(sec, []).append(entry)
@@ -155,15 +155,26 @@ def function_hashes(path: Path) -> dict:
                 imm = struct.unpack_from(e + "I", d, word_at)[0] & mask
                 masked[word_at] = mask
                 if typ == 5:  # the LO16 after it names the exact spot
-                    hi[sym] = (entry, imm)
+                    pending.setdefault(sym, []).append((entry, imm, word_at))
                     continue
                 off = imm << 2 if typ == 4 else (imm ^ 0x8000) - 0x8000
-                if typ == 6 and sym in hi:
-                    off += hi[sym][1] << 16
-                    hi[sym][0][2:] = [label(code, off, name), 0]
+                if typ == 6:
+                    his = pending.pop(sym, [])
+                    if len({h[1] for h in his}) > 1:  # cannot tell which HI16 it belongs to: compare the raw words
+                        for h in his:
+                            del masked[h[2]]
+                        del masked[word_at]
+                        continue
+                    if his:
+                        off += his[0][1] << 16
+                    for h in his:
+                        h[0][2:] = [label(code, off, name), 0]
                 entry[2:] = [label(code, off, name), 0]
             elif ppc:
                 entry[2:] = [label(code, addend, name), 0]
+        for his in pending.values():  # HI16 without LO16: compare the raw words
+            for h in his:
+                del masked[h[2]]
 
     out = {}
     for name, value, size, typ, _, shndx in syms:
