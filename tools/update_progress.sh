@@ -11,7 +11,8 @@ mkdir -p "$out" build/progress-tmp
 python tools/area_progress.py "$out" build/$V/report.json
 scratch=build/progress-scratch
 trap 'git worktree remove --force $scratch 2>/dev/null || true' EXIT
-for c in $(python tools/pr_progress.py | tr -d "\r"); do
+todo=$(python tools/pr_progress.py | tr -d "\r")  # captured first so a failure stops the script
+for c in $todo; do
   if python tools/pr_progress.py --copy $c; then continue  # no build-relevant change: same numbers as its parent
   elif [ "$c" = "$(git rev-parse HEAD)" ]; then report=build/$V/report.json
   else
@@ -21,12 +22,13 @@ for c in $(python tools/pr_progress.py | tr -d "\r"); do
       gh api repos/dbalatoni13/nfsmw/actions/artifacts/$id/zip > build/progress-report.zip
       unzip -p build/progress-report.zip report.json > $report
     else
-      if [ -d $scratch ]; then git -C $scratch checkout -q --detach $c; else
+      if [ -d $scratch ]; then git -C $scratch checkout -qf --detach $c; else
         git worktree add -f --detach $scratch $c
         mkdir -p $scratch/orig/$V && cp orig/$V/speed.exe $scratch/orig/$V/
-        (cd $scratch && ./setup-worktree.sh)
       fi
-      (cd $scratch && ./build.sh)
+      # the current scripts work on the scratch tree because they cd to their own directory
+      cp setup-worktree.sh build.sh $scratch/
+      (cd $scratch && ./setup-worktree.sh && ./build.sh)
       report=$scratch/build/$V/report.json
     fi
   fi

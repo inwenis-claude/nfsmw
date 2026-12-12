@@ -19,7 +19,7 @@ def git(*a):
 
 
 # Everything the build output depends on; the progress tools themselves are excluded.
-BUILD_PATHS = ["src", "config", "include", "symbols", "assets", "configure.py", "tools",
+BUILD_PATHS = ["src", "config", "include", "symbols", "assets", "configure.py", "requirements.txt", "build.sh", "setup-worktree.sh", "tools",
                ":!tools/area_progress.py", ":!tools/pr_progress.py", ":!tools/update_progress.sh"]
 
 if sys.argv[1:2] == ["--copy"]:
