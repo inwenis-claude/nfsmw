@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Per-worktree setup: configure (downloads tools and MSVC 7.1 compilers into build/), add the
-# msvcr71/msvcp71 DLLs the compilers need (not in their zip), check the game exe is present.
+# Per-worktree setup: configure, add the msvcr71/msvcp71 DLLs the compilers need, check the game exe is present.
 set -euo pipefail
 cd "$(dirname "$0")"
 V="${VERSION:-SPEED_EXE_1_3}"
