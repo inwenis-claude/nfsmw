@@ -796,10 +796,12 @@ void AIVehicle::UpdateRoadNavInfo() {
     }
 
     UMath::Vector3 position;
-    UMath::ScaleAdd(this->GetLinearVelocity(), 0.65f, this->GetPosition(), position);
+    const UMath::Vector3 &vel = this->GetLinearVelocity();
+    const UMath::Vector3 &pos = this->GetPosition();
+    UMath::ScaleAdd(pos, 0.65f, vel, position);
     this->mDrivableToNav = !this->WorldCollision(position, pdrivetonav->GetPosition());
     UMath::Sub(pdrivetonav->GetPosition(), this->GetPosition(), this->mDirToNav);
-    UMath::Unit(this->mDirToNav, this->mDirToNav);
+    VU0_v3unit(this->mDirToNav, this->mDirToNav);
 }
 
 void AIVehicle::OnReverse(float dT) {
@@ -819,10 +821,10 @@ void AIVehicle::OnReverse(float dT) {
 
     UMath::Vector3 dirVector;
     UMath::Sub(this->mDest, this->GetPosition(), dirVector);
-    UMath::Unit(dirVector, dirVector);
+    VU0_v3unit(dirVector, dirVector);
 
     const UMath::Vector3 &forwardVector = this->GetForwardVector();
-    float facingDot = UMath::Dot(forwardVector, dirVector);
+    float facingDot = forwardVector.z * dirVector.z + forwardVector.y * dirVector.y + forwardVector.x * dirVector.x;
 
     if (this->mITransmission->IsReversing() && facingDot > 0.0f) {
         this->mITransmission->Shift(G_FIRST);
