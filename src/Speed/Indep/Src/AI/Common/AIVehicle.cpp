@@ -796,9 +796,13 @@ void AIVehicle::UpdateRoadNavInfo() {
     }
 
     UMath::Vector3 position;
+#ifdef EA_PLATFORM_WIN32
     const UMath::Vector3 &vel = this->GetLinearVelocity();
     const UMath::Vector3 &pos = this->GetPosition();
     UMath::ScaleAdd(pos, 0.65f, vel, position);
+#else
+    UMath::ScaleAdd(this->GetLinearVelocity(), 0.65f, this->GetPosition(), position);
+#endif
     this->mDrivableToNav = !this->WorldCollision(position, pdrivetonav->GetPosition());
     UMath::Sub(pdrivetonav->GetPosition(), this->GetPosition(), this->mDirToNav);
 #ifdef EA_PLATFORM_WIN32
