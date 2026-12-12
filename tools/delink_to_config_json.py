@@ -26,7 +26,7 @@ def generate_config_json(delink_path: Path, config_yml: Path, build_folder: Path
         object_splits = json.load(f)
     
     delink_args = [
-        delink_path.as_posix(),
+        delink_path.resolve().as_posix(),
         "ida-split",
         symbols_path,
         target_path,
