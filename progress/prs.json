@@ -159,6 +159,94 @@
    "merged_at": "2026-12-13T12:55:05Z",
    "merge_commit": "e2ec4a7b",
    "parent_commit": "9fca7203"
+  },
+  {
+   "number": 21,
+   "title": "Update progress history",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/21",
+   "merged_at": "2026-12-13T16:10:44Z",
+   "merge_commit": "26a6f42a",
+   "parent_commit": "e2ec4a7b"
+  },
+  {
+   "number": 22,
+   "title": "Match four PInput functions on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/22",
+   "merged_at": "2026-12-13T16:10:48Z",
+   "merge_commit": "f18eef56",
+   "parent_commit": "26a6f42a"
+  },
+  {
+   "number": 23,
+   "title": "Match PC Physics::Info::Torque and Speedometer",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/23",
+   "merged_at": "2026-12-13T16:10:52Z",
+   "merge_commit": "9ad6104a",
+   "parent_commit": "f18eef56"
+  },
+  {
+   "number": 24,
+   "title": "Match ResetCar::ResetVehicle on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/24",
+   "merged_at": "2026-12-13T16:10:56Z",
+   "merge_commit": "34a67503",
+   "parent_commit": "9ad6104a"
+  },
+  {
+   "number": 25,
+   "title": "EngineSpline: improve PC match of OnTaskSimulate",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/25",
+   "merged_at": "2026-12-13T16:10:59Z",
+   "merge_commit": "1f2fbd93",
+   "parent_commit": "34a67503"
+  },
+  {
+   "number": 26,
+   "title": "Match more PC SoundCar functions",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/26",
+   "merged_at": "2026-12-13T16:11:04Z",
+   "merge_commit": "42fe0391",
+   "parent_commit": "1f2fbd93"
+  },
+  {
+   "number": 27,
+   "title": "Match RigidBody DoIntegration/GetPointVelocity/SetMass on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/27",
+   "merged_at": "2026-12-13T16:11:08Z",
+   "merge_commit": "a3001aec",
+   "parent_commit": "42fe0391"
+  },
+  {
+   "number": 28,
+   "title": "Match DamageCopCar::CheckUpright on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/28",
+   "merged_at": "2026-12-13T16:11:12Z",
+   "merge_commit": "7fa566b2",
+   "parent_commit": "a3001aec"
+  },
+  {
+   "number": 29,
+   "title": "Match more DamageVehicle and Effects functions on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/29",
+   "merged_at": "2026-12-13T16:11:16Z",
+   "merge_commit": "8eaa44a6",
+   "parent_commit": "7fa566b2"
+  },
+  {
+   "number": 30,
+   "title": "Print usage for --help in check_platform_codegen.py",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/30",
+   "merged_at": "2026-12-13T16:11:20Z",
+   "merge_commit": "3ea87ba2",
+   "parent_commit": "8eaa44a6"
+  },
+  {
+   "number": 31,
+   "title": "Match RBVehicle::CanCollideWith and ModifyCollision(SimSurface) on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/31",
+   "merged_at": "2026-12-13T16:11:24Z",
+   "merge_commit": "d941d149",
+   "parent_commit": "3ea87ba2"
   }
  ],
  "meta": [
