@@ -230,7 +230,7 @@ def function_hashes(path: Path) -> dict:
 
 
 def main():
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
     base, units = sys.argv[1], sys.argv[2:] or [DEFAULT_UNIT]
     if not (COMPILERS / "info.txt").exists():
