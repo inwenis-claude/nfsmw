@@ -202,11 +202,8 @@ void TireState::Effect::Update(float speed, const bVector3 *car_velocity, const 
     if (this->mGroup == nullptr || intensity <= 0.0f) {
         return;
     } else {
-        // TODO
-        const bMatrix4 *orientation = false ? this->mGroup->GetLocalWorld() : car_matrix;
-
         bMatrix4 emitter_world;
-        bCopy(&emitter_world, orientation);
+        bCopy(&emitter_world, car_matrix);
         emitter_world.v3 = pos;
         emitter_world.v3.w = 1.0f;
 
@@ -286,8 +283,6 @@ void TireState::KillSkids() {
 void TireState::DoSkids(float intensity, const bVector3 *deltaPos, const bMatrix4 *tirematrix, const bMatrix4 *bodymatrix, float SkidWidth) {
     if (this->mWPos.OnValidFace() && intensity > MinimumSkidWidthScale && SkidWidth > 0.0f && twkDrawSkids) {
         bMatrix4 WorldMatrix;
-        int Terrain;
-        bVector2 *skid_direction;
 
         bMulMatrix(&WorldMatrix, bodymatrix, tirematrix);
 
