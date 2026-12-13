@@ -130,7 +130,7 @@ float Physics::Info::Torque(const Attrib::Gen::engine &engine, float rpm) {
         float ratio;
         unsigned int index = UTIL_InterprolateIndex(numpts - 1, rpm, rpm_min, rpm_max, ratio);
         float power = engine.TORQUE(index);
-        unsigned int secondIndex = UMath::Min(numpts - 1, index + 1);
+        unsigned int secondIndex = index + 1 < numpts - 1 ? index + 1 : numpts - 1;
         return UMath::Lerp(power, engine.TORQUE(secondIndex), ratio);
     }
 
@@ -226,10 +226,13 @@ Mps Physics::Info::Speedometer(const Attrib::Gen::transmission &transmission, co
     float power_range = engine.RED_LINE() - engine.IDLE();
     gear_ratio = UMath::Abs(gear_ratio);
     if (gear_ratio > 0.0f && power_range > 0.0f) {
-        float wheelrear = WheelDiameter(tires, false) * 0.5f;
-        float wheelfront = WheelDiameter(tires, true) * 0.5f;
+        float wheelrear = WheelDiameter(tires, false);
+        wheelrear *= 0.5f;
+        float wheelfront = WheelDiameter(tires, true);
+        wheelfront *= 0.5f;
         float avg_wheel_radius = (wheelrear + wheelfront) * 0.5f;
-        float clutch_rpm = (rpm - engine.IDLE()) / gear_ratio / power_range * engine.RED_LINE();
+        float clutch_rpm = (rpm - engine.IDLE()) / gear_ratio / power_range;
+        clutch_rpm *= engine.RED_LINE();
         speed = RPM2RPS(clutch_rpm) * avg_wheel_radius;
     }
 

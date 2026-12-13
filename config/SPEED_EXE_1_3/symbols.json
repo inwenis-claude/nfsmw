@@ -68825,7 +68825,7 @@
     {"addr": "0x8970F8", "name": "??_7SFXCTL_3DObjPos@@6B@", "public": true, "weak": false, "is_func": false, "size": "0x44"},
     {"addr": "0x897140", "name": "??_7SFXCTL_3DHeliPos@@6B@", "public": true, "weak": false, "is_func": false, "size": "0x4"},
     {"addr": "0x897184", "name": "__real@447fc000", "public": true, "weak": false, "is_func": false, "size": "0x4"},
-    {"addr": "0x897188", "name": "__real@3a83126f", "public": true, "weak": false, "is_func": false, "size": "0x4"},
+    {"addr": "0x897188", "name": "__real@3b03126f", "public": true, "weak": false, "is_func": false, "size": "0x4"},
     {"addr": "0x89718C", "name": "$SG104290", "public": true, "weak": false, "is_func": false, "size": "0x1B"},
     {"addr": "0x8971A8", "name": "$SG104300", "public": true, "weak": false, "is_func": false, "size": "0x18"},
     {"addr": "0x8971C0", "name": "$SG113324", "public": true, "weak": false, "is_func": false, "size": "0x14"},
