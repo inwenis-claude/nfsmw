@@ -21,6 +21,7 @@ import tempfile
 from pathlib import Path
 
 VERSIONS = ["GOWE69", "SLES-53558-A124", "SLUS-21351"]
+MAX_DEPTH = 3  # levels of pointers followed inside read-only data (table -> string)
 DEFAULT_UNIT = "Speed/Indep/SourceLists/zPhysicsBehaviors.cpp"
 ROOT = Path(__file__).resolve().parent.parent
 COMPILERS = Path(os.environ.get("CODEGEN_COMPILERS", ROOT / "build" / "compilers"))
@@ -113,10 +114,14 @@ def function_hashes(path: Path) -> dict:
     def has_content(shndx):  # initialised data: PROGBITS, not code
         return 0 < shndx < shnum and secs[shndx][1] == 1 and not is_code(shndx)
 
-    in_content = []  # non-empty while hashing data: pointers inside it are named by position, not followed
+    in_content = []  # data being hashed, innermost last: pointers inside it are followed up to MAX_DEPTH levels
+    memo = {}
 
     def content(shndx, start, end):
         """Hash of data[start:end] of a section including what its relocations point at (e.g. vtables, jump tables)."""
+        key = (shndx, start, end, len(in_content))
+        if key in memo:
+            return memo[key]
         offs = reloc_offs.get(shndx, [])
         lo, hi = bisect.bisect_left(offs, start), bisect.bisect_left(offs, end)
         o = secs[shndx][4]
@@ -130,14 +135,15 @@ def function_hashes(path: Path) -> dict:
             h.update(repr([r_off - start, typ, reference(sym, addend)]).encode())
         in_content.pop()
         h.update(buf)
-        return h.hexdigest()
+        memo[key] = h.hexdigest()
+        return memo[key]
 
     def reference(sym, addend):
         """Describe what a relocation points at: its name, or for section symbols and pools what is there."""
         name, value, _, typ, _, shndx = syms[sym]
         if typ == 3 or addend and 0 < shndx < shnum and not is_code(shndx):
             return label(shndx, value + addend, names[shndx] if typ == 3 else name)
-        return [name, addend]
+        return [target(sym) if len(in_content) < MAX_DEPTH else name, addend]
 
     def label(shndx, off, name):
         """Name an address inside a section by what is there, not by where it is."""
@@ -145,7 +151,7 @@ def function_hashes(path: Path) -> dict:
             i = bisect.bisect_right(func_starts.get(shndx, []), off)
             v, n = funcs_by_sec[shndx][i - 1] if i else (0, names[shndx])
             return f"{n}+{off - v}"
-        if has_content(shndx) and not secs[shndx][2] & 1 and not in_content:  # read-only pools are renumbered and moved when one constant changes
+        if has_content(shndx) and not secs[shndx][2] & 1 and len(in_content) < MAX_DEPTH:  # read-only pools are renumbered and moved when one constant changes
             return content(shndx, off, data_end(shndx, off))
         return f"{name}+{off}"
 
