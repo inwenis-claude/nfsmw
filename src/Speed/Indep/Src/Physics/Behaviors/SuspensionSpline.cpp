@@ -646,8 +646,8 @@ bool SuspensionSpline::SetNISPosition(const UMath::Matrix4 &position, bool initi
             float deltaRotation = newRotation - lastRotation;
             angular_velocity_y = deltaRotation / dT;
         } else {
-            angular_velocity_y = 0.0f;
             UMath::Clear(linear_velocity_xz);
+            angular_velocity_y = 0.0f;
         }
 
         this->mNISPosition = position;
