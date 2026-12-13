@@ -274,7 +274,7 @@ void InputPlayer::DoAutoBraking(const float gas_input, const float brake_input) 
     }
     const int current_gear = itranny->GetGear();
     float speed = this->mVehicle->GetSpeed();
-    if (current_gear > G_REVERSE) {
+    if (current_gear >= G_NEUTRAL) {
         if (speed < 8.0f) {
             float brake_ratio = UMath::Ramp(speed, 0.0f, 8.0f);
             this->SetControlBrake(1.0f - brake_ratio * 0.75f);
