@@ -1259,6 +1259,566 @@
    "functions": 515,
    "matched_functions": 138,
    "matched_pct": 24.8
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 59308,
+   "functions": 4246,
+   "matched_functions": 496,
+   "matched_pct": 19.6
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29172,
+   "functions": 1649,
+   "matched_functions": 338,
+   "matched_pct": 30.6
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T10:24:38+00:00",
+   "commit": "a4e5b1ee",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8723,
+   "functions": 515,
+   "matched_functions": 138,
+   "matched_pct": 24.8
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 59362,
+   "functions": 4246,
+   "matched_functions": 497,
+   "matched_pct": 19.6
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29172,
+   "functions": 1649,
+   "matched_functions": 338,
+   "matched_pct": 30.6
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:54:41+00:00",
+   "commit": "ca427c29",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8723,
+   "functions": 515,
+   "matched_functions": 138,
+   "matched_pct": 24.8
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 59476,
+   "functions": 4246,
+   "matched_functions": 498,
+   "matched_pct": 19.6
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29172,
+   "functions": 1649,
+   "matched_functions": 338,
+   "matched_pct": 30.6
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:54:46+00:00",
+   "commit": "fd0930e9",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8723,
+   "functions": 515,
+   "matched_functions": 138,
+   "matched_pct": 24.8
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 60233,
+   "functions": 4246,
+   "matched_functions": 500,
+   "matched_pct": 19.9
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29172,
+   "functions": 1649,
+   "matched_functions": 338,
+   "matched_pct": 30.6
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:54:50+00:00",
+   "commit": "c8732e87",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8723,
+   "functions": 515,
+   "matched_functions": 138,
+   "matched_pct": 24.8
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 62662,
+   "functions": 4246,
+   "matched_functions": 505,
+   "matched_pct": 20.7
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29322,
+   "functions": 1649,
+   "matched_functions": 340,
+   "matched_pct": 30.7
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:54:54+00:00",
+   "commit": "c77997b5",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 8723,
+   "functions": 515,
+   "matched_functions": 138,
+   "matched_pct": 24.8
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 62662,
+   "functions": 4246,
+   "matched_functions": 505,
+   "matched_pct": 20.7
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 22349,
+   "functions": 1390,
+   "matched_functions": 222,
+   "matched_pct": 15.1
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29322,
+   "functions": 1649,
+   "matched_functions": 340,
+   "matched_pct": 30.7
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:54:57+00:00",
+   "commit": "0eb756e5",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 9229,
+   "functions": 515,
+   "matched_functions": 140,
+   "matched_pct": 26.2
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 62662,
+   "functions": 4246,
+   "matched_functions": 505,
+   "matched_pct": 20.7
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 23231,
+   "functions": 1390,
+   "matched_functions": 224,
+   "matched_pct": 15.7
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29322,
+   "functions": 1649,
+   "matched_functions": 340,
+   "matched_pct": 30.7
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:55:01+00:00",
+   "commit": "9fca7203",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 9229,
+   "functions": 515,
+   "matched_functions": 140,
+   "matched_pct": 26.2
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Car behaviour (physics)",
+   "bytes": 303210,
+   "matched_bytes": 62662,
+   "functions": 4246,
+   "matched_functions": 505,
+   "matched_pct": 20.7
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Car looks",
+   "bytes": 147797,
+   "matched_bytes": 23231,
+   "functions": 1390,
+   "matched_functions": 224,
+   "matched_pct": 15.7
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Map and streets",
+   "bytes": 235310,
+   "matched_bytes": 49067,
+   "functions": 2994,
+   "matched_functions": 417,
+   "matched_pct": 20.9
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Not yet placed in a source file",
+   "bytes": 996605,
+   "matched_bytes": 0,
+   "functions": 14605,
+   "matched_functions": 0,
+   "matched_pct": 0.0
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Opponent racers",
+   "bytes": 95367,
+   "matched_bytes": 29322,
+   "functions": 1649,
+   "matched_functions": 340,
+   "matched_pct": 30.7
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Rest of the game",
+   "bytes": 2537557,
+   "matched_bytes": 447692,
+   "functions": 28967,
+   "matched_functions": 5437,
+   "matched_pct": 17.6
+  },
+  {
+   "date": "2026-12-13T12:55:05+00:00",
+   "commit": "e2ec4a7b",
+   "area": "Traffic cars",
+   "bytes": 35242,
+   "matched_bytes": 9229,
+   "functions": 515,
+   "matched_functions": 140,
+   "matched_pct": 26.2
   }
  ],
  "meta": [
