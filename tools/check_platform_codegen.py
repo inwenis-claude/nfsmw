@@ -21,7 +21,6 @@ import tempfile
 from pathlib import Path
 
 VERSIONS = ["GOWE69", "SLES-53558-A124", "SLUS-21351"]
-MAX_DATA = 64  # bytes of unsized constant data compared per reference
 DEFAULT_UNIT = "Speed/Indep/SourceLists/zPhysicsBehaviors.cpp"
 ROOT = Path(__file__).resolve().parent.parent
 COMPILERS = Path(os.environ.get("CODEGEN_COMPILERS", ROOT / "build" / "compilers"))
@@ -52,6 +51,7 @@ def compile_unit(tree: Path, version: str, unit: str) -> Path:
     if cmds.returncode:
         sys.exit(f"no build rule for {unit} ({version}):\n{cmds.stdout}{cmds.stderr}")
     (tree / obj).parent.mkdir(parents=True, exist_ok=True)
+    (tree / obj).unlink(missing_ok=True)
     for line in cmds.stdout.splitlines():
         if "download_tool" in line:
             continue
@@ -89,28 +89,16 @@ def function_hashes(path: Path) -> dict:
     starts = {sh: sorted(v) for sh, v in starts.items()}
 
     def data_end(shndx, off):
-        """Where the unsized data at `off` ends: the next symbol or section end, but at most MAX_DATA bytes
-        unless it is a run of pointers (jump table) or a string, which are read whole."""
+        """Where the unsized data at `off` ends: the next symbol or the end of the section."""
         i = bisect.bisect_right(starts[shndx], off)
         limit = starts[shndx][i] if i < len(starts[shndx]) else secs[shndx][5]
-        end = min(limit, off + MAX_DATA)
-        offs = reloc_offs.get(shndx, [])
-        j = j0 = bisect.bisect_left(offs, off)
-        if j < len(offs) and offs[j] == off:
-            while j < len(offs) and offs[j] == off + 4 * (j - j0) and offs[j] < limit:
-                j += 1
-            end = max(end, offs[j - 1] + 4)
-        else:
-            nul = d.find(b"\0", secs[shndx][4] + off, secs[shndx][4] + limit)
-            if nul >= 0:
-                end = max(end, nul + 1 - secs[shndx][4])
-        return min(end, limit)
+        return limit
 
     rela = {s[7]: s[1] == 4 for s in secs if s[1] in (9, 4)}  # section index -> relocations carry explicit addends
     # all relocations, sorted by offset: section index -> [(offset, type, symbol index, RELA addend)]
     raw = {}
     for s in secs:
-        if s[1] in (9, 4):  # SHT_REL / SHT_RELA
+        if s[1] in (9, 4) and secs[s[7]][2] & 2:  # SHT_REL / SHT_RELA of an allocated section (not debug info)
             step = 8 if s[1] == 9 else 12
             for off in range(s[4], s[4] + s[5], step):
                 r_off, info, *rest = struct.unpack_from(e + ("2I" if s[1] == 9 else "2Ii"), d, off)
