@@ -286,7 +286,10 @@ void Effects::OnCollision(const COLLISION_INFO &cinfo) {
 
         if (hother == this->GetOwner()->GetInstanceHandle()) {
             UMath::Scale(normal, -1.0f);
-            surface = SimSurface(cinfo.objAsurface);
+            {
+                SimSurface other(cinfo.objAsurface);
+                surface = other;
+            }
             impulse = cinfo.impulseB;
             hother = cinfo.objA;
         }
