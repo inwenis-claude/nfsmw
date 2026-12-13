@@ -44,6 +44,14 @@ struct TireState : public bTNode<TireState> {
         {
         }
 
+#ifndef EA_PLATFORM_PLAYSTATION2
+        ~Effect() {
+            if (this->mGroup != nullptr) {
+                this->mGroup->UnSubscribe();
+            }
+        }
+#endif
+
         void ResetGroup() {
             this->mGroup = nullptr;
             this->mEmitterKey = 0;
@@ -245,6 +253,8 @@ TireState::~TireState() {
     this->KillSkids();
     this->Remove();
 
+#ifdef EA_PLATFORM_PLAYSTATION2
+    // Keep the cleanup inlined in the PS2 destructor.
     if (this->mDriveFX.mGroup != nullptr) {
         this->mDriveFX.mGroup->UnSubscribe();
     }
@@ -256,6 +266,7 @@ TireState::~TireState() {
     if (this->mSlipFX.mGroup != nullptr) {
         this->mSlipFX.mGroup->UnSubscribe();
     }
+#endif
 }
 
 static const float MinimumSkidWidthScale = 0.3f;
@@ -321,7 +332,13 @@ void TireState::DoSkids(float intensity, const bVector3 *deltaPos, const bMatrix
 
         bNormalize(&delta_pos, &delta_pos, half_skid_width);
 
+#ifdef EA_PLATFORM_WIN32
+        // Reuse the dot product's stack slot for the scaled intensity on PC.
+        float &skid_intensity_scale = skid_dot;
+        skid_intensity_scale *= intensity;
+#else
         float skid_intensity_scale = skid_dot * intensity;
+#endif
 
         if (skid_intensity_scale < MinimumSkidIntensityScale) {
             skid_intensity_scale = MinimumSkidIntensityScale;
