@@ -363,11 +363,11 @@ void RigidBody::SetInertiaTensor(const UMath::Vector3 &moment) {
 
 void RigidBody::SetMass(float newMass) {
     Volatile &data = *this->mData;
-    float ratio = data.mass;
-    if ((ratio != newMass) && (newMass > 0.0f)) {
+    if ((data.mass != newMass) && (newMass > 0.0f)) {
+        float ratio = newMass / data.mass;
         data.mass = newMass;
         data.oom = 1.0f / newMass;
-        UMath::Scale(data.inertiaTensor, newMass / ratio, data.inertiaTensor);
+        UMath::Scale(data.inertiaTensor, ratio, data.inertiaTensor);
     }
 }
 
