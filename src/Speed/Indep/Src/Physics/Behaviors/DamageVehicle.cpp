@@ -289,8 +289,8 @@ void DamageVehicle::Destroy() {
 void DamageVehicle::ResetDamage() {
     this->ResetParts();
     this->mLightDamage = 0;
-    this->mShockTimer = 0.0f;
     this->mZoneDamage.Clear();
+    this->mShockTimer = 0.0f;
     this->mDamageTotal = 0.0f;
 
     EventSequencer::IEngine *es = this->GetOwner()->GetEventSequencer();
