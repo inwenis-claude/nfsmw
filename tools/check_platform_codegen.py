@@ -2,7 +2,10 @@
 """Compare per-function codegen of GameCube and PS2 builds between a git ref and the working tree.
 
 Compiles one unit with each platform's compiler (no original game files needed) and reports
-which functions' machine code (bytes plus relocations) differs. Only functions are compared, not data. Exit code 1 if any differs.
+which functions' machine code (bytes plus relocations) differs. Exit code 1 if any differs.
+
+Data counts only as far as functions reference it: compiler-generated constants, jump tables and
+strings are compared by content; named objects (vtables, variables) and writable data by name.
 
     python tools/check_platform_codegen.py <base-ref> [unit ...]
     default unit: Speed/Indep/SourceLists/zPhysicsBehaviors.cpp  (path relative to src/)
@@ -86,9 +89,22 @@ def function_hashes(path: Path) -> dict:
     starts = {sh: sorted(v) for sh, v in starts.items()}
 
     def data_end(shndx, off):
-        """Where the unsized data at `off` ends: the next symbol, the end of the section, or MAX_DATA bytes."""
+        """Where the unsized data at `off` ends: the next symbol or section end, but at most MAX_DATA bytes
+        unless it is a run of pointers (jump table) or a string, which are read whole."""
         i = bisect.bisect_right(starts[shndx], off)
-        return min(starts[shndx][i] if i < len(starts[shndx]) else secs[shndx][5], off + MAX_DATA)
+        limit = starts[shndx][i] if i < len(starts[shndx]) else secs[shndx][5]
+        end = min(limit, off + MAX_DATA)
+        offs = reloc_offs.get(shndx, [])
+        j = j0 = bisect.bisect_left(offs, off)
+        if j < len(offs) and offs[j] == off:
+            while j < len(offs) and offs[j] == off + 4 * (j - j0) and offs[j] < limit:
+                j += 1
+            end = max(end, offs[j - 1] + 4)
+        else:
+            nul = d.find(b"\0", secs[shndx][4] + off, secs[shndx][4] + limit)
+            if nul >= 0:
+                end = max(end, nul + 1 - secs[shndx][4])
+        return min(end, limit)
 
     rela = {s[7]: s[1] == 4 for s in secs if s[1] in (9, 4)}  # section index -> relocations carry explicit addends
     # all relocations, sorted by offset: section index -> [(offset, type, symbol index, RELA addend)]
@@ -142,7 +158,7 @@ def function_hashes(path: Path) -> dict:
             v, n = funcs_by_sec[shndx][i - 1] if i else (0, names[shndx])
             return f"{n}+{off - v}"
         if has_content(shndx) and not secs[shndx][2] & 1 and not in_content:  # read-only pools are renumbered and moved when one constant changes
-            return content(shndx, off, data_end(shndx, off)) or f"{name}+{off}"
+            return content(shndx, off, data_end(shndx, off))
         return f"{name}+{off}"
 
     def target(idx):
@@ -150,7 +166,7 @@ def function_hashes(path: Path) -> dict:
         if typ == 3:  # section symbol: needs the offset, see label()
             return names[shndx]
         if has_content(shndx) and name.startswith(("@", "$LC", ".L")):  # compiler generated constant
-            return content(shndx, value, value + size if size else data_end(shndx, value)) or name
+            return content(shndx, value, value + size if size else data_end(shndx, value))
         return name
 
     funcs_by_sec = {}  # code section index -> [(offset, function name)] sorted by offset
