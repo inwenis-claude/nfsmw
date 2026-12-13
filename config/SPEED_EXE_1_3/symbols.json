@@ -73146,7 +73146,7 @@
     {"addr": "0x8AABAC", "name": "aBehavior_mec_8", "public": true, "weak": false, "is_func": false, "size": "0x18"},
     {"addr": "0x8AABC4", "name": "aScenerymodel", "public": true, "weak": false, "is_func": false, "size": "0xD"},
     {"addr": "0x8AABD4", "name": "_PI", "public": true, "weak": false, "is_func": false, "size": "0x4"},
-    {"addr": "0x8AABD8", "name": "_PI", "public": true, "weak": false, "is_func": false, "size": "0x4"},
+    {"addr": "0x8AABD8", "name": "_TWOPI", "public": true, "weak": false, "is_func": false, "size": "0x4"},
     {"addr": "0x8AABE0", "name": "_Epsilon", "public": true, "weak": false, "is_func": false, "size": "0x4"},
     {"addr": "0x8AABF4", "name": "__real@43960000", "public": true, "weak": false, "is_func": false, "size": "0x4"},
     {"addr": "0x8AAC18", "name": "_Tweak_HeadOnDampEnd", "public": true, "weak": false, "is_func": false, "size": "0x4"},

@@ -77,8 +77,14 @@ struct Clutch {
     float Update(float dT) {
         if (this->mTime > 0.0f) {
             this->mTime -= dT;
-            if (this->mTime <= 0.0f && this->mState == ENGAGING) {
-                this->mState = ENGAGED;
+            if (this->mTime <= 0.0f) {
+                switch (this->mState) {
+                    case ENGAGING:
+                        this->mState = ENGAGED;
+                        break;
+                    default:
+                        break;
+                }
             }
         }
 
