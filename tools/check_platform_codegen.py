@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 
 VERSIONS = ["GOWE69", "SLES-53558-A124", "SLUS-21351"]
+MAX_DATA = 64  # bytes of unsized constant data compared per reference
 DEFAULT_UNIT = "Speed/Indep/SourceLists/zPhysicsBehaviors.cpp"
 ROOT = Path(__file__).resolve().parent.parent
 COMPILERS = Path(os.environ.get("CODEGEN_COMPILERS", ROOT / "build" / "compilers"))
@@ -84,10 +85,12 @@ def function_hashes(path: Path) -> dict:
         starts.setdefault(shndx, set()).add(value)
     starts = {sh: sorted(v) for sh, v in starts.items()}
 
-    def data_end(shndx, off):  # where the data at `off` ends: the next symbol or the end of the section
+    def data_end(shndx, off):
+        """Where the unsized data at `off` ends: the next symbol, the end of the section, or MAX_DATA bytes."""
         i = bisect.bisect_right(starts[shndx], off)
-        return starts[shndx][i] if i < len(starts[shndx]) else secs[shndx][5]
+        return min(starts[shndx][i] if i < len(starts[shndx]) else secs[shndx][5], off + MAX_DATA)
 
+    rela = {s[7]: s[1] == 4 for s in secs if s[1] in (9, 4)}  # section index -> relocations carry explicit addends
     # all relocations, sorted by offset: section index -> [(offset, type, symbol index, RELA addend)]
     raw = {}
     for s in secs:
@@ -106,13 +109,31 @@ def function_hashes(path: Path) -> dict:
     def has_content(shndx):  # initialised data: PROGBITS, not code
         return 0 < shndx < shnum and secs[shndx][1] == 1 and not is_code(shndx)
 
+    in_content = []  # non-empty while hashing data: pointers inside it are named by position, not followed
+
     def content(shndx, start, end):
-        """Hash of data[start:end] of a section, or None if it holds relocations (e.g. vtables)."""
+        """Hash of data[start:end] of a section including what its relocations point at (e.g. vtables, jump tables)."""
         offs = reloc_offs.get(shndx, [])
-        if bisect.bisect_left(offs, end) > bisect.bisect_left(offs, start):
-            return None
+        lo, hi = bisect.bisect_left(offs, start), bisect.bisect_left(offs, end)
         o = secs[shndx][4]
-        return hashlib.sha1(d[o + start:o + end]).hexdigest()
+        buf = bytearray(d[o + start:o + end])
+        h = hashlib.sha1()
+        in_content.append(1)
+        for r_off, typ, sym, addend in raw.get(shndx, [])[lo:hi]:
+            if not rela[shndx]:  # REL: the addend is the word being relocated
+                addend, = struct.unpack_from(e + "I", d, o + r_off)
+            buf[r_off - start:r_off - start + 4] = bytes(4)
+            h.update(repr([r_off - start, typ, reference(sym, addend)]).encode())
+        in_content.pop()
+        h.update(buf)
+        return h.hexdigest()
+
+    def reference(sym, addend):
+        """Describe what a relocation points at: its name, or for section symbols and pools what is there."""
+        name, value, _, typ, _, shndx = syms[sym]
+        if typ == 3 or addend and 0 < shndx < shnum and not is_code(shndx):
+            return label(shndx, value + addend, names[shndx] if typ == 3 else name)
+        return [name, addend]
 
     def label(shndx, off, name):
         """Name an address inside a section by what is there, not by where it is."""
@@ -120,7 +141,7 @@ def function_hashes(path: Path) -> dict:
             i = bisect.bisect_right(func_starts.get(shndx, []), off)
             v, n = funcs_by_sec[shndx][i - 1] if i else (0, names[shndx])
             return f"{n}+{off - v}"
-        if has_content(shndx) and not secs[shndx][2] & 1:  # read-only pools are renumbered and moved when one constant changes
+        if has_content(shndx) and not secs[shndx][2] & 1 and not in_content:  # read-only pools are renumbered and moved when one constant changes
             return content(shndx, off, data_end(shndx, off)) or f"{name}+{off}"
         return f"{name}+{off}"
 
@@ -140,12 +161,15 @@ def function_hashes(path: Path) -> dict:
     relocs = {}  # section index -> [[offset, type, target, addend]]
     for sec, lst in raw.items():
         pending = {}  # symbol -> [(HI16 entry, its immediate, its word offset)] waiting for their LO16
+        paired = {}  # symbol -> high half of the last completed HI16 group, shared by later LO16s
         for r_off, typ, sym, addend in lst:
             entry = [r_off, typ, target(sym), addend]
             relocs.setdefault(sec, []).append(entry)
             word_at = secs[sec][4] + r_off
             if ppc and typ in (10, 11):  # R_PPC_REL24 / REL14: the assembler also left a displacement in the word
                 masked[word_at] = 0x3FFFFFC if typ == 10 else 0xFFFC
+            if ppc and syms[sym][3] != 3 and addend and has_content(syms[sym][5]):  # e.g. a string pool base plus offset
+                entry[2:] = [reference(sym, addend), 0]
             if syms[sym][3] != 3:
                 continue
             code = syms[sym][5]
@@ -166,7 +190,8 @@ def function_hashes(path: Path) -> dict:
                         del masked[word_at]
                         continue
                     if his:
-                        off += his[0][1] << 16
+                        paired[sym] = his[0][1]
+                    off += paired.get(sym, 0) << 16
                     for h in his:
                         h[0][2:] = [label(code, off, name), 0]
                 entry[2:] = [label(code, off, name), 0]
@@ -176,19 +201,20 @@ def function_hashes(path: Path) -> dict:
             for h in his:
                 del masked[h[2]]
 
+    masked_sorted = sorted(masked.items())
     out = {}
     for name, value, size, typ, _, shndx in syms:
         if typ != 2 or not size or not 0 < shndx < shnum:  # STT_FUNC
             continue
         o = secs[shndx][4] + value
         body = bytearray(d[o:o + size])
-        for w, mask in masked.items():
-            if o <= w < o + size:
-                body[w - o:w - o + 4] = struct.pack(e + "I", struct.unpack_from(e + "I", body, w - o)[0] & ~mask)
+        for w, mask in masked_sorted[bisect.bisect_left(masked_sorted, (o,)):bisect.bisect_left(masked_sorted, (o + size,))]:
+            body[w - o:w - o + 4] = struct.pack(e + "I", struct.unpack_from(e + "I", body, w - o)[0] & ~mask)
         h = hashlib.sha1(body)
-        for rel in sorted(x for x in relocs.get(shndx, []) if value <= x[0] < value + size):
+        offs = reloc_offs.get(shndx, [])
+        for rel in relocs.get(shndx, [])[bisect.bisect_left(offs, value):bisect.bisect_left(offs, value + size)]:
             h.update(repr([rel[0] - value] + rel[1:]).encode())
-        out[name] = h.hexdigest()
+        out[name if name not in out else f"{name}@{shndx}+{value}"] = h.hexdigest()
     return out
 
 
