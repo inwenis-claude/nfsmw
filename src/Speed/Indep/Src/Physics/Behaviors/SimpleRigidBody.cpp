@@ -144,7 +144,7 @@ void SimpleRigidBody::DoSRBCollisions(SimpleRigidBody *other) {
     float distSquared = UMath::LengthSquare(vec);
     float testRadius = thisRadius + radiusSRB;
 
-    if (distSquared >= testRadius * testRadius) {
+    if (!(distSquared < testRadius * testRadius)) {
         return;
     }
 
@@ -194,7 +194,8 @@ void SimpleRigidBody::DoRBCollisions(const float dT) {
     } else if (data.flags & 0x40) {
         UMath::Matrix4 orientSimple;
 
-        UMath::QuaternionToMatrix4(this->GetOrientation(), orientSimple);
+        const UMath::Vector4 &orientQuat = this->GetOrientation();
+        UMath::QuaternionToMatrix4(orientQuat, orientSimple);
 
         geomSRB.Set(orientSimple, this->GetPosition(), dimSRB, Dynamics::Collision::Geometry::BOX, UVector3(this->GetLinearVelocity()) * dT);
     }
@@ -209,7 +210,7 @@ void SimpleRigidBody::DoRBCollisions(const float dT) {
         const float distSquared = UMath::DistanceSquare(this->GetPosition(), body->GetPosition());
         const float testRadius = thisRadius + body->GetRadius() + vdist;
 
-        if (distSquared >= testRadius * testRadius) {
+        if (!(distSquared < testRadius * testRadius)) {
             continue;
         }
 
