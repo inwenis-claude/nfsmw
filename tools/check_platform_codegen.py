@@ -4,8 +4,8 @@
 Compiles one unit with each platform's compiler (no original game files needed) and reports
 which functions' machine code (bytes plus relocations) differs. Exit code 1 if any differs.
 
-Data counts only as far as functions reference it: compiler-generated constants, jump tables and
-strings are compared by content; named objects (vtables, variables) and writable data by name.
+Data counts only as far as functions reference it: read-only data (constants, strings, jump tables,
+tables) is compared by content, writable data by name.
 
     python tools/check_platform_codegen.py <base-ref> [unit ...]
     default unit: Speed/Indep/SourceLists/zPhysicsBehaviors.cpp  (path relative to src/)
@@ -153,8 +153,9 @@ def function_hashes(path: Path) -> dict:
         name, value, size, typ, _, shndx = syms[idx]
         if typ == 3:  # section symbol: needs the offset, see label()
             return names[shndx]
-        if has_content(shndx) and name.startswith(("@", "$LC", ".L")):  # compiler generated constant
-            return content(shndx, value, value + size if size else data_end(shndx, value))
+        if has_content(shndx) and not secs[shndx][2] & 1:  # read-only data: a changed value is a change
+            data = content(shndx, value, value + size if size else data_end(shndx, value))
+            return data if name.startswith(("@", "$LC", ".L")) else [name, data]  # generated labels get renumbered
         return name
 
     funcs_by_sec = {}  # code section index -> [(offset, function name)] sorted by offset
