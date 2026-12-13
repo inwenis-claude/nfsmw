@@ -475,7 +475,7 @@ void EngineSpline::OnTaskSimulate(float dT) {
         this->mThrottle = UMath::Ramp(this->mRPM, this->mEngineInfo.IDLE(), this->mEngineInfo.RED_LINE());
     } else {
         float differential_w = this->GetDifferentialAngularVelocity();
-        if (differential_w < -UMath::PI && this->GetGear() != G_REVERSE) {
+        if (differential_w < -3.14159274f && this->GetGear() != G_REVERSE) {
             this->Shift(G_REVERSE);
         } else if (differential_w > UMath::PI && this->GetGear() <= G_NEUTRAL) {
             this->Shift(G_FIRST);
@@ -483,13 +483,13 @@ void EngineSpline::OnTaskSimulate(float dT) {
             this->AutoShift();
         }
 
-        if (this->mGearShiftTimer <= 0.0f) {
-            this->mGearShiftTimer = 0.0f;
-        } else {
+        if (this->mGearShiftTimer > 0.0f) {
             this->mGearShiftTimer -= dT;
             if (this->mGearShiftTimer < 0.0f) {
                 this->mGearShiftTimer = 0.0f;
             }
+        } else {
+            this->mGearShiftTimer = 0.0f;
         }
 
         float max_w = RPM2RPS(this->mEngineInfo->RED_LINE());
