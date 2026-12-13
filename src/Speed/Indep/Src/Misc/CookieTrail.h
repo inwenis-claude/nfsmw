@@ -16,7 +16,7 @@ template <typename T, int U> class CookieTrail {
             return this->mData[0];
         }
         int next = this->mLast + 1;
-        return this->mData[next - (next / this->mCapacity) * this->mCapacity];
+        return this->mData[next % this->mCapacity];
     }
 
     const T &Newest() const {
