@@ -648,7 +648,7 @@ void SuspensionSimple::OnTaskSimulate(float dT) {
     ISimable *owner = this->GetOwner();
 
     float extra_ride = 0.0f;
-    if (this->mNumWheelsOnGround > 1) {
+    if (this->mNumWheelsOnGround >= 2) {
         extra_ride = 2.0f;
     } else if (this->mNumWheelsOnGround == 0) {
         extra_ride = -10.0f;
@@ -839,7 +839,7 @@ void SuspensionSimple::DoDriveForces(State &state) {
     float front_drive = drive_torque * split;
     bool slip_tires = false;
     bool is_staging = (state.flags & 1) != 0;
-    if (is_staging || (state.gear < 4 && (state.gas_input > 0.5f))) {
+    if (is_staging || (state.gear <= 3 && (state.gas_input > 0.5f))) {
         slip_tires = true;
     }
     float traction_boost = state.nos_boost * state.shift_boost;
@@ -884,7 +884,7 @@ void SuspensionSimple::DoWheelForces(State &state) {
     for (unsigned int i = 0; i < 4; ++i) {
         float speedmph = MPS2MPH(state.local_vel.z);
 
-        if (state.gas_input > 0.8f && state.brake_input > 0.5f && speedmph < 10.0f && i <= 1) {
+        if (state.gas_input > 0.8f && state.brake_input > 0.5f && speedmph < 10.0f && i >= 2) {
             this->mTires[i]->SetBrake(state.brake_input);
         } else {
             this->mTires[i]->SetBrake(state.brake_input);
