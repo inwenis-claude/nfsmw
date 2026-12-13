@@ -95,6 +95,70 @@
    "merged_at": "2026-12-13T10:11:11Z",
    "merge_commit": "b0211de4",
    "parent_commit": "15735a41"
+  },
+  {
+   "number": 15,
+   "title": "Update progress history",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/15",
+   "merged_at": "2026-12-13T10:24:39Z",
+   "merge_commit": "a4e5b1ee",
+   "parent_commit": "b0211de4"
+  },
+  {
+   "number": 16,
+   "title": "Fix ModifyCollision symbol names on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/16",
+   "merged_at": "2026-12-13T12:54:42Z",
+   "merge_commit": "ca427c29",
+   "parent_commit": "a4e5b1ee"
+  },
+  {
+   "number": 18,
+   "title": "PC: match Clutch::Update, fix _TWOPI symbol",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/18",
+   "merged_at": "2026-12-13T12:54:46Z",
+   "merge_commit": "fd0930e9",
+   "parent_commit": "ca427c29"
+  },
+  {
+   "number": 19,
+   "title": "Match SuspensionSimple::DoDriveForces on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/19",
+   "merged_at": "2026-12-13T12:54:51Z",
+   "merge_commit": "c8732e87",
+   "parent_commit": "fd0930e9"
+  },
+  {
+   "number": 20,
+   "title": "Match Chassis SetCOG/DoSleep/ComputeState on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/20",
+   "merged_at": "2026-12-13T12:54:55Z",
+   "merge_commit": "c77997b5",
+   "parent_commit": "c8732e87"
+  },
+  {
+   "number": 7,
+   "title": "Match PC traffic manager vehicle checks",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/7",
+   "merged_at": "2026-12-13T12:54:58Z",
+   "merge_commit": "0eb756e5",
+   "parent_commit": "c77997b5"
+  },
+  {
+   "number": 14,
+   "title": "Match TireState construction and skid rendering on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/14",
+   "merged_at": "2026-12-13T12:55:02Z",
+   "merge_commit": "9fca7203",
+   "parent_commit": "0eb756e5"
+  },
+  {
+   "number": 17,
+   "title": "Remove dead TireState code",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/17",
+   "merged_at": "2026-12-13T12:55:05Z",
+   "merge_commit": "e2ec4a7b",
+   "parent_commit": "9fca7203"
   }
  ],
  "meta": [
