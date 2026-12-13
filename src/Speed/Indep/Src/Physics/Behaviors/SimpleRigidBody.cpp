@@ -144,7 +144,7 @@ void SimpleRigidBody::DoSRBCollisions(SimpleRigidBody *other) {
     float distSquared = UMath::LengthSquare(vec);
     float testRadius = thisRadius + radiusSRB;
 
-    if (!(distSquared < testRadius * testRadius)) {
+    if (distSquared >= testRadius * testRadius) {
         return;
     }
 
