@@ -55,6 +55,46 @@
    "merged_at": "2026-12-12T22:06:50Z",
    "merge_commit": "3dedb429",
    "parent_commit": "ef0cb3bf"
+  },
+  {
+   "number": 10,
+   "title": "Progress per merged PR",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/10",
+   "merged_at": "2026-12-12T23:02:29Z",
+   "merge_commit": "697cc230",
+   "parent_commit": "3dedb429"
+  },
+  {
+   "number": 13,
+   "title": "Add tools/check_platform_codegen.py",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/13",
+   "merged_at": "2026-12-13T10:10:50Z",
+   "merge_commit": "e43d285f",
+   "parent_commit": "697cc230"
+  },
+  {
+   "number": 11,
+   "title": "Match SuspensionRacer::TuneWheelParams on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/11",
+   "merged_at": "2026-12-13T10:10:58Z",
+   "merge_commit": "57c0bb22",
+   "parent_commit": "e43d285f"
+  },
+  {
+   "number": 12,
+   "title": "Match more EngineRacer functions on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/12",
+   "merged_at": "2026-12-13T10:11:05Z",
+   "merge_commit": "15735a41",
+   "parent_commit": "57c0bb22"
+  },
+  {
+   "number": 9,
+   "title": "Match DamageVehicle::ResetDamage (PC)",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/9",
+   "merged_at": "2026-12-13T10:11:11Z",
+   "merge_commit": "b0211de4",
+   "parent_commit": "15735a41"
   }
  ],
  "meta": [
