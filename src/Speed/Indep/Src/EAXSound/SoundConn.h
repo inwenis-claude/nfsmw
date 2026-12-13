@@ -118,7 +118,7 @@ class Pkt_Car_Service : public Sim::Packet {
 
     void SetWheelSlip(int idx, float fwd, float lateral) {
         this->mWheelSlip[idx].x = fwd;
-        this->mWheelSlip[idx].y = lateral;
+        this->mWheelSlip[idx].y = -lateral;
     }
 
     void SetHealth(float h) {
