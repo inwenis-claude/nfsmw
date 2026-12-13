@@ -61,7 +61,7 @@ DamageVehicle::~DamageVehicle() {
     ResetParts();
 }
 
-static const bool Tweak_EnableDamage = true; // TODO use
+static const bool Tweak_EnableDamage = true;
 
 void DamageVehicle::OnCollision(const COLLISION_INFO &cinfo) {
     float speed = UMath::Length(cinfo.closingVel);
@@ -69,6 +69,7 @@ void DamageVehicle::OnCollision(const COLLISION_INFO &cinfo) {
         return;
     }
 
+    if (!Tweak_EnableDamage) return;
     IRigidBody *rigidbody = this->GetOwner()->GetRigidBody();
     float mass = rigidbody->GetMass();
     float impact_force = cinfo.impulseA * mass;
@@ -134,7 +135,7 @@ const DamageScaleRecord &DamageVehicle::GetDamageRecord(DamageZone::ID zone) con
 void DamageVehicle::OnImpact(const UMath::Vector3 &arm, const UMath::Vector3 &normal, float force, float speed, const SimSurface &mysurface,
                              ISimable *iother) {
     float suppress_distance = this->mSpecs.SUPPRESS_DIST();
-    if (0.0f < suppress_distance) {
+    if (suppress_distance > 0.0f) {
         float viewdist = Sim::DistanceToCamera(this->mRB->GetPosition());
         if (viewdist > suppress_distance) {
             return;
@@ -149,8 +150,7 @@ void DamageVehicle::OnImpact(const UMath::Vector3 &arm, const UMath::Vector3 &no
     }
 
     float material_strength = this->mSpecs.FORCE() * 1000.0f;
-    if (0.0f >= material_strength) {
-    } else {
+    if (material_strength > 0.0f) {
         UMath::Vector3 dim = this->mRB->GetDimension();
 
         UMath::Vector3 relative_normal = normal;
@@ -161,20 +161,20 @@ void DamageVehicle::OnImpact(const UMath::Vector3 &arm, const UMath::Vector3 &no
         const float kZoneThreshold = 0.5f;
 
         if (arm.z > dim.z * kZoneThreshold) {
-            if (arm.x > dim.x * kZoneThreshold && -kDirectionThreshold > relative_normal.x) {
+            if (arm.x > dim.x * kZoneThreshold && relative_normal.x < -kDirectionThreshold) {
                 zone = DamageZone::DZ_RFRONT;
             } else {
-                if (arm.x < -dim.x * kZoneThreshold && kDirectionThreshold < relative_normal.x) {
+                if (arm.x < -dim.x * kZoneThreshold && relative_normal.x > kDirectionThreshold) {
                     zone = DamageZone::DZ_LFRONT;
                 } else {
                     zone = DamageZone::DZ_FRONT;
                 }
             }
         } else if (arm.z < -dim.z * kZoneThreshold) {
-            if (arm.x > dim.x * kZoneThreshold && -kDirectionThreshold > relative_normal.x) {
+            if (arm.x > dim.x * kZoneThreshold && relative_normal.x < -kDirectionThreshold) {
                 zone = DamageZone::DZ_RREAR;
             } else {
-                if (arm.x < -dim.x * kZoneThreshold && kDirectionThreshold < relative_normal.x) {
+                if (arm.x < -dim.x * kZoneThreshold && relative_normal.x > kDirectionThreshold) {
                     zone = DamageZone::DZ_LREAR;
                 } else {
                     zone = DamageZone::DZ_REAR;
@@ -183,10 +183,10 @@ void DamageVehicle::OnImpact(const UMath::Vector3 &arm, const UMath::Vector3 &no
         } else if (arm.y > dim.y * kZoneThreshold && relative_normal.y < -kDirectionThreshold) {
             zone = DamageZone::DZ_TOP;
         } else {
-            if (arm.y < -dim.y * kZoneThreshold && kDirectionThreshold < relative_normal.y) {
+            if (arm.y < -dim.y * kZoneThreshold && relative_normal.y > kDirectionThreshold) {
                 zone = DamageZone::DZ_BOTTOM;
             } else {
-                if (0.0f < arm.x) {
+                if (arm.x > 0.0f) {
                     zone = DamageZone::DZ_RIGHT;
                 } else {
                     zone = DamageZone::DZ_LEFT;
@@ -206,12 +206,12 @@ void DamageVehicle::OnImpact(const UMath::Vector3 &arm, const UMath::Vector3 &no
         int newdamage_level = UMath::Min(2, static_cast<int>(ratio * visual_scale));
 
         float total_hit_points = this->mSpecs.HIT_POINTS();
-        if (0.0f < total_hit_points && this->mDamageTotal < 1.0f) {
+        if (total_hit_points > 0.0f && this->mDamageTotal < 1.0f) {
             float damage_points = (ratio * hitpoint_scale) / total_hit_points;
             float threshold = this->mSpecs.HP_THRESHOLD() / total_hit_points;
             if (damage_points > threshold) {
                 this->mDamageTotal += damage_points;
-                if (1.0f < this->mDamageTotal) {
+                if (this->mDamageTotal > 1.0f) {
                     new EVehicleDestroyed(this->GetOwner()->GetInstanceHandle());
                 }
             }
@@ -314,14 +314,12 @@ void DamageVehicle::ResetDamage() {
 void DamageVehicle::SetShockForce(float f) {
     if (f > 0.0f && this->mSpecs.SHOCK_FORCE() > 0.0f) {
         float mass = this->GetOwner()->GetRigidBody()->GetMass();
-        float impulse = f / mass;
-        this->SetInShock(1.0f / this->mSpecs->SHOCK_FORCE() * impulse);
+        this->SetInShock((1.0f / this->mSpecs->SHOCK_FORCE()) * (f / mass));
     }
 }
 
 void DamageVehicle::SetInShock(float scale) {
-    if (this->mSpecs.SHOCK_TIME() <= 0.0f || scale <= 0.2f) {
-        return;
+    if (this->mSpecs.SHOCK_TIME() > 0.0f && scale > 0.2f) {
+        this->mShockTimer = UMath::Min(UMath::Max(this->mShockTimer, scale), 1.0f);
     }
-    this->mShockTimer = UMath::Min(UMath::Max(this->mShockTimer, scale), 1.0f);
 }
