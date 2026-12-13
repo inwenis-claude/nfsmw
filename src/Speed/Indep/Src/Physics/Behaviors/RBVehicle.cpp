@@ -132,14 +132,14 @@ void RBVehicle::ModifyCollision(const SimSurface &other, const Dynamics::Collisi
         float nose_dot = -UMath::Dot(plane.normal, this->GetForwardVector());
         if (nose_dot >= Tweak_HeadOnDot) {
             float closing_speed = UMath::Ramp(-UMath::Dot(plane.normal, this->GetLinearVelocity()), Tweak_HeadOnDampStart, Tweak_HeadOnDampEnd);
-            float damp = UMath::Ramp(nose_dot, -1.0f, 1.0f);
+            float damp = closing_speed * UMath::Ramp(nose_dot, -1.0f, 1.0f);
             UMath::Vector3 inertia = myMoment.GetInertia();
-            myMoment.SetElasticity(0.0f);
-            inertia.y *= closing_speed * damp * Tweak_HeadOnDamp + 1.0f;
+            inertia.y *= damp * Tweak_HeadOnDamp + 1.0f;
+            myMoment.SetElasticity(damp * Tweak_HeadOnElasticity);
             myMoment.SetInertia(inertia);
         }
         UMath::Vector3 cog = myMoment.GetCG();
-        cog.y = 0.0f;
+        cog.y *= Tweak_HeadOnDampStart;
         myMoment.SetCG(cog);
     } else {
         UMath::Vector3 cog = myMoment.GetCG();
