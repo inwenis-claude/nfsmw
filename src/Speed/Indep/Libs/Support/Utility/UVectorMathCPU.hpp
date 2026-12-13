@@ -129,7 +129,8 @@ inline float VU0_v4distancexz(const UMath::Vector4 &p1, const UMath::Vector4 &p2
 
 // Decl: Carbon: UVectorMathCPU.hpp: 354, GC MW: UVectorMathGC.hpp: 274, PS2 MW: UVectorMath.hpp: 1014
 inline float VU0_v3length(const UMath::Vector3 &a) {
-    return VU0_sqrt(VU0_v3lengthsquare(a));
+    float lensq = VU0_v3lengthsquare(a);
+    return VU0_sqrt(lensq);
 }
 
 // Decl: Carbon: UVectorMathCPU.hpp: 359, GC MW: UVectorMathGC.hpp: 279, PS2 MW: UVectorMath.hpp: 1571
