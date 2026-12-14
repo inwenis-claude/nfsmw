@@ -596,7 +596,7 @@ AIPursuit::AIPursuit(Sim::Param params)
     Sim::ProfileTask(this->mSimulateTask, "AIPursuit");
 
     this->mIVehicleList.clear();
-    this->mIVehicleList.reserve(10);
+    this->mIVehicleList.reserve(IVehicle::List::Limit);
 
     this->mNearestCopInRoadblock = nullptr;
     this->mRoadBlockTimer = 0.0f;
