@@ -8,11 +8,11 @@
 
 #include "Speed/Indep/bWare/Inc/bDebug.hpp"
 
-// TODO To avoid circular dependency
 #if defined(EA_PLATFORM_WIN32)
 #include <cstring>
 #define bMemSet(dest, pattern, size) memset(dest, pattern, size)
 #else
+// TODO To avoid circular dependency
 extern "C" void bMemSet(void *dest, unsigned char pattern, unsigned int size);
 #endif
 
