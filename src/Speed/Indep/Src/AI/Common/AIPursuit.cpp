@@ -701,8 +701,6 @@ Attrib::Gen::pursuitlevels *AIPursuit::GetPursuitLevelAttrib() const {
         if (this->GetTarget()->QueryInterface(&perp)) {
             plevels = perp->GetPursuitLevelAttrib();
         }
-    } else {
-        plevels = nullptr;
     }
     return plevels;
 }
@@ -714,8 +712,6 @@ Attrib::Gen::pursuitsupport *AIPursuit::GetPursuitSupportAttrib() const {
         if (this->GetTarget()->QueryInterface(&perp)) {
             ps = perp->GetPursuitSupportAttrib();
         }
-    } else {
-        ps = nullptr;
     }
     return ps;
 }
