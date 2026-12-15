@@ -26,7 +26,13 @@ enum eVehicleList {
     VEHICLE_MAX,
 };
 
-class IVehicle : public UTL::COM::IUnknown, public UTL::Collections::ListableSet<IVehicle, 10, eVehicleList, VEHICLE_MAX> {
+#ifdef EA_PLATFORM_WIN32
+enum { kVehicleListSize = 20 };
+#else
+enum { kVehicleListSize = 10 };
+#endif
+
+class IVehicle : public UTL::COM::IUnknown, public UTL::Collections::ListableSet<IVehicle, kVehicleListSize, eVehicleList, VEHICLE_MAX> {
   public:
     DECL_INTERFACE(IVehicle);
 

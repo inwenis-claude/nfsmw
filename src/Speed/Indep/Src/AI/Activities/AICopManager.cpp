@@ -301,7 +301,7 @@ AICopManager::AICopManager(Sim::Param params)
 
     this->mIVehicleList.clear();
     this->mIPursuitList.clear();
-    this->mIVehicleList.reserve(10);
+    this->mIVehicleList.reserve(IVehicle::List::Limit);
 
     this->mSimulateTask = this->AddTask(UCrc32("AICopManager"), 0.5f, 0.0f, Sim::TASK_FRAME_FIXED);
     Sim::ProfileTask(this->mSimulateTask, "AICopManager");
