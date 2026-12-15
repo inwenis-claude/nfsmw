@@ -85,7 +85,9 @@ EAXAemsManager::EAXAemsManager()
     this->m_pEvtSystems.clear();
     this->mWaitForResolve.clear();
     this->mBankSlots.clear();
+#ifndef EA_PLATFORM_WIN32
     this->mPFBankSlot.clear();
+#endif
     this->m_SPUMainAllocsEnd = 0;
     this->m_SPU_UpperAddress = 0;
 }
@@ -182,7 +184,7 @@ void EAXAemsManager::UnloadSndData(Attrib::StringKey filename) {
 
 void EAXAemsManager::UnloadSndData(int Index) {
     // TODO enum value?
-    if (static_cast<unsigned int>(Index) > 47) {
+    if (Index < 0 || Index >= 48) {
         return;
     }
 
@@ -688,10 +690,8 @@ int EAXAemsManager::AddBankListing(stAssetDescription &asset) {
     g_SndAssetList[this->m_nEndOfList].Clear();
     g_SndAssetList[this->m_nEndOfList].AssetDescription = asset;
 
-    // TODO fake match
-    int FAKE = this->m_nEndOfList;
     this->m_nEndOfList++;
-    return FAKE;
+    return this->m_nEndOfList - 1;
 }
 
 int EAXAemsManager::IsAssetInList(Attrib::StringKey filename) {
@@ -725,11 +725,15 @@ void EAXAemsManager::QueueFileLoad(stSndAssetQueue &queueitem, eBANK_SLOT_TYPE S
         stBankSlot *Slot = nullptr;
 
         if (SlotType != eBANK_SLOT_NONE) {
+#ifndef EA_PLATFORM_WIN32
             if (SlotType == eBANK_SLOT_PATHFINDER) {
                 Slot = this->mPFBankSlot.GetFreeSlot(eBANK_SLOT_PATHFINDER);
             } else {
                 Slot = this->mBankSlots.GetFreeSlot(SlotType);
             }
+#else
+            Slot = this->mBankSlots.GetFreeSlot(SlotType);
+#endif
 
             if (Slot == nullptr) {
                 if (queueitem.pThis != nullptr) {
@@ -752,9 +756,11 @@ void EAXAemsManager::QueueFileLoad(stSndAssetQueue &queueitem, eBANK_SLOT_TYPE S
 
 void EAXAemsManager::InitializeSlots(bool bDoPFSlot) {
     if (DISABLE_SLOT_LOADING == 0) {
+#ifndef EA_PLATFORM_WIN32
         if (bDoPFSlot) {
             this->mPFBankSlot.DestroySlots();
         }
+#endif
         this->mBankSlots.DestroySlots();
         this->m_SPUMainAllocsEnd = this->m_SPU_UpperAddress;
         for (int n = 0; n < eBANK_SLOT_MAX_NUM; n++) {
@@ -765,9 +771,11 @@ void EAXAemsManager::InitializeSlots(bool bDoPFSlot) {
 }
 
 void EAXAemsManager::DestroySlots(bool bDoPFSlot) {
+#ifndef EA_PLATFORM_WIN32
     if (bDoPFSlot == true) {
         this->mPFBankSlot.DestroySlots();
     }
+#endif
     this->mBankSlots.DestroySlots();
     this->m_SPUMainAllocsEnd = this->m_SPU_UpperAddress;
     SNDmemlimits(-1, this->m_SPU_UpperAddress);
@@ -798,10 +806,14 @@ void EAXAemsManager::RegisterSlots(eBANK_SLOT_TYPE Type, int NumSlots, int SizeP
         NewSlot.BANKMemSize = SizePerSlotSPU;
         NewSlot.pAssetParams = nullptr;
 
+#ifndef EA_PLATFORM_WIN32
         if (Type == eBANK_SLOT_PATHFINDER && bDoPFSlot) {
             this->mPFBankSlot.push_back(NewSlot);
         } else {
             this->mBankSlots.push_back(NewSlot);
         }
+#else
+        this->mBankSlots.push_back(NewSlot);
+#endif
     }
 }

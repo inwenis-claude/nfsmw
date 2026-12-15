@@ -230,7 +230,9 @@ class EAXAemsManager : public AudioMemBase {
     static int m_RequiredSlots[eBANK_SLOT_MAX_NUM];      // size: 0x10, address: 0x804FE700
 
     BankSlotSystem mBankSlots;             // offset 0xA4, size 0x8, Decl: 211
+#ifndef EA_PLATFORM_WIN32
     BankSlotSystem mPFBankSlot;            // offset 0xAC, size 0x8
+#endif
     int m_SPUMainAllocsEnd;                // offset 0xB4, size 0x4, Decl: 213
     int m_SPU_UpperAddress;                // offset 0xB8, size 0x4, Decl: 214
     SndAssetQueue mWaitForResolve;         // offset 0xBC, size 0x8, Decl: 221
