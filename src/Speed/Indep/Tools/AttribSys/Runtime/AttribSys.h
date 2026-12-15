@@ -854,7 +854,11 @@ class Class {
             if (collisionoverrun) {
                 return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
             } else {
+                #ifdef EA_PLATFORM_WIN32
+                return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
+#else
                 return (currententries * 20 / 16 + 3) & 0x1FFFFFFC;
+#endif
             }
         }
 
