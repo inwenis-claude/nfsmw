@@ -1927,6 +1927,7 @@ void CarLoader::FreeDefragmentStorage() {
 }
 
 #ifdef EA_PLATFORM_WIN32
+// The PC executable only has "xor eax, eax; ret" here and no caller calls it.
 int CarLoader::DefragmentPool() {
     return 0;
 }
