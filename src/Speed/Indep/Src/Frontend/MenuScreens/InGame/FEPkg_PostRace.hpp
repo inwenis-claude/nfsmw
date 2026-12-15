@@ -347,6 +347,13 @@ class PostRaceResultsScreen : public MenuScreen {
 #if EA_BUILD_A124
     dialog_handle msgHandle;
 #endif
+#ifdef EA_PLATFORM_WIN32
+    struct PCMessageState {
+        dialog_handle msgHandle;
+        bool active;
+        PCMessageState() : msgHandle(0), active(false) {}
+    } mPCMessage;
+#endif
     int mNumberOfRacers;
     int mIndexOfWinner;
     int mIndexOfCurrentRacer;

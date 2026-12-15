@@ -566,6 +566,9 @@ class FEScrollBar {
     FEObject *pSecondArrow;      // offset 0x58, size 0x4, Decl: 577
     FEObject *pFirstBackingEnd;  // offset 0x5C, size 0x4, Decl: 578
     FEObject *pSecondBackingEnd; // offset 0x60, size 0x4, Decl: 579
+#ifdef EA_PLATFORM_WIN32
+    int mArrowDirection;
+#endif
 };
 
 // total size: 0x54

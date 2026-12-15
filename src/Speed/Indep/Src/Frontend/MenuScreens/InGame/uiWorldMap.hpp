@@ -244,7 +244,9 @@ class WorldMap : public UIWidgetMenu {
     void RefreshHeader();
 
     FEObject *Cursor;                // offset 0x138, size 0x4, Decl: 337
+#ifndef EA_PLATFORM_WIN32
     ActionQueue *mActionQ;           // offset 0x13C, size 0x4, Decl: 338
+#endif
     bVector2 CurrentVelocity;        // offset 0x140, size 0x8, Decl: 339
     Timer TimeSinceLastMove;         // offset 0x148, size 0x4
     bVector2 CursorMoveFrom;         // offset 0x14C, size 0x8, Decl: 340
@@ -263,6 +265,9 @@ class WorldMap : public UIWidgetMenu {
     bool bCursorMoving;              // offset 0x190, size 0x1, Decl: 361
     bool bLeftHeldOnMap;             // offset 0x194, size 0x1, Decl: 362
     float fSnapDist;                 // offset 0x198, size 0x4
+#ifdef EA_PLATFORM_WIN32
+    ActionQueue *mActionQ; // the PC executable has no such member: placed last so the other members keep their offsets
+#endif
     static GIcon *mGPSingIcon;       // size: 0x4, address: 0x8041B640, Decl: 191
 };
 
