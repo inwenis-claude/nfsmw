@@ -28,8 +28,20 @@ enum CarLoadState {
     CARLOADSTATE_LOADED = 2,
 };
 
-// TODO use these
+#ifdef EA_PLATFORM_WIN32
 static const int MaxCarLoaderAllocations = 3072;
+static const int NumTexturePackSlots = 60;
+static const int NumSolidPackSlots = 60;
+static const int NumSkinLayerSlots = 1500;
+static const int NumRideInfoSlots = 40;
+#else
+static const int MaxCarLoaderAllocations = 1152;
+static const int NumTexturePackSlots = 30;
+static const int NumSolidPackSlots = 30;
+static const int NumSkinLayerSlots = 750;
+static const int NumRideInfoSlots = 20;
+#endif
+
 static const unsigned int kMaxModelHashes = 3000;
 
 static const int PrintCarLoaderOld = 0;
@@ -477,10 +489,10 @@ LoadedRideInfo::LoadedRideInfo(RideInfo *ride_info, int in_front_end, int is_two
 }
 
 void InitCarLoader() {
-    LoadedTexturePackSlotPool = bNewSlotPool(sizeof(LoadedTexturePack), 30, "CarLoadedTexturePackSlotPool", 0);
-    LoadedSolidPackSlotPool = bNewSlotPool(sizeof(LoadedSolidPack), 30, "CarLoadedSolidPackSlotPool", 0);
-    LoadedSkinLayerSlotPool = bNewSlotPool(sizeof(LoadedSkinLayer), 750, "CarLoadedSkinLayerSlotPool", 0);
-    LoadedRideInfoSlotPool = bNewSlotPool(sizeof(LoadedRideInfo), 20, "CarLoadedRideInfoSlotPool", 0);
+    LoadedTexturePackSlotPool = bNewSlotPool(sizeof(LoadedTexturePack), NumTexturePackSlots, "CarLoadedTexturePackSlotPool", 0);
+    LoadedSolidPackSlotPool = bNewSlotPool(sizeof(LoadedSolidPack), NumSolidPackSlots, "CarLoadedSolidPackSlotPool", 0);
+    LoadedSkinLayerSlotPool = bNewSlotPool(sizeof(LoadedSkinLayer), NumSkinLayerSlots, "CarLoadedSkinLayerSlotPool", 0);
+    LoadedRideInfoSlotPool = bNewSlotPool(sizeof(LoadedRideInfo), NumRideInfoSlots, "CarLoadedRideInfoSlotPool", 0);
 }
 
 // STRIPPED
@@ -595,8 +607,8 @@ void CarLoader::PrintMemoryUsage(bool on_screen) {
 
     float elapsedTime = GetDebugRealTime() - lastTime;
 
-    if (elapsedTime >= kUpdateFreq) {
-        void *allocation_table[1152];
+    if (!(elapsedTime < kUpdateFreq)) {
+        void *allocation_table[MaxCarLoaderAllocations];
         int num_allocations;
         char allocation_usage_table[1024];
         int total_memory_used = 0;
@@ -605,7 +617,7 @@ void CarLoader::PrintMemoryUsage(bool on_screen) {
         int screen_y;
 
         lastTime = GetDebugRealTime();
-        num_allocations = bMemoryGetAllocations(CarLoaderMemoryPoolNumber, allocation_table, 1152);
+        num_allocations = bMemoryGetAllocations(CarLoaderMemoryPoolNumber, allocation_table, MaxCarLoaderAllocations);
         bMemSet(allocation_usage_table, 0, 0x400);
 
         for (LoadedRideInfo *loaded_ride_info = this->LoadedRideInfoList.GetTail(); loaded_ride_info != this->LoadedRideInfoList.EndOfList();
@@ -800,11 +812,11 @@ int CarLoader::LoadCar(LoadedCar *loaded_car) {
         unsigned int model_hashes[800];
         int num_model_hashes = loaded_car->GetModelHashes(model_hashes, 800);
 
-        do {
-            if (StreamingSolidPackLoader.TestLoadStreamingEntry(model_hashes, num_model_hashes, CarLoaderMemoryPoolNumber, true) == 0) {
+        while (StreamingSolidPackLoader.TestLoadStreamingEntry(model_hashes, num_model_hashes, CarLoaderMemoryPoolNumber, true) != 0) {
+            if (this->RemoveSomethingFromCarMemoryPool(true) == 0) {
                 break;
             }
-        } while (this->RemoveSomethingFromCarMemoryPool(true) != 0);
+        }
 
         loaded_car->LoadState = CARLOADSTATE_LOADING;
         this->LoadingInProgress = 1;
@@ -864,11 +876,11 @@ int CarLoader::LoadAllWheelModels() {
     }
 
     if (num_name_hashes > 0) {
-        do {
-            if (StreamingSolidPackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) == 0) {
+        while (StreamingSolidPackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) != 0) {
+            if (this->RemoveSomethingFromCarMemoryPool(true) == 0) {
                 break;
             }
-        } while (this->RemoveSomethingFromCarMemoryPool(true) != 0);
+        }
 
         this->LoadingInProgress = 1;
         eLoadStreamingSolid(name_hash_table, num_name_hashes, LoadedWheelModelsCallbackBridge, 0, CarLoaderMemoryPoolNumber);
@@ -922,11 +934,11 @@ int CarLoader::LoadAllWheelTextures() {
     if (num_name_hashes > 0) {
         int memory_pool_num = CarLoaderMemoryPoolNumber;
 
-        do {
-            if (StreamingTexturePackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) == 0) {
+        while (StreamingTexturePackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) != 0) {
+            if (this->RemoveSomethingFromCarMemoryPool(true) == 0) {
                 break;
             }
-        } while (this->RemoveSomethingFromCarMemoryPool(true) != 0);
+        }
 
         this->LoadingInProgress = 1;
 
@@ -1020,11 +1032,11 @@ int CarLoader::LoadAllTexturesFromPack(const char *filename, int load_perm_layer
         if (load_perm_layers != 0 || this->LoadingMode == MODE_IN_GAME) {
             memory_pool_num = CarLoaderMemoryPoolNumber;
 
-            do {
-                if (StreamingTexturePackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) == 0) {
+            while (StreamingTexturePackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) != 0) {
+                if (this->RemoveSomethingFromCarMemoryPool(true) == 0) {
                     break;
                 }
-            } while (this->RemoveSomethingFromCarMemoryPool(true) != 0);
+            }
         }
 
         this->LoadingInProgress = 1;
@@ -1072,11 +1084,11 @@ int CarLoader::LoadSkin(LoadedSkin *loaded_skin, int load_perm_layers) {
         if (load_perm_layers != 0 || this->LoadingMode == MODE_IN_GAME) {
             memory_pool_num = CarLoaderMemoryPoolNumber;
 
-            do {
-                if (StreamingTexturePackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) == 0) {
+            while (StreamingTexturePackLoader.TestLoadStreamingEntry(name_hash_table, num_name_hashes, CarLoaderMemoryPoolNumber, true) != 0) {
+                if (this->RemoveSomethingFromCarMemoryPool(true) == 0) {
                     break;
                 }
-            } while (this->RemoveSomethingFromCarMemoryPool(true) != 0);
+            }
         } else if (this->LoadingMode == MODE_LOADING_GAME) {
             memory_pool_num = 7;
         }
@@ -1138,15 +1150,15 @@ int CarLoader::UnloadSkinTemporaries(LoadedSkin *loaded_skin, int force_unload) 
         loaded_skin->NumLoadedSkinLayersTemp = 0;
 
         if (num_name_hashes != 0) {
-            unloaded_something = 1;
             eUnloadStreamingTexture(name_hash_table, num_name_hashes);
+            unloaded_something = 1;
         }
 
         if (loaded_skin->pLoadedVinylsPack != nullptr) {
-            unloaded_something += 1;
             this->UnallocateTexturePack(loaded_skin->pLoadedVinylsPack);
             this->UnloadTexturePack(loaded_skin->pLoadedVinylsPack);
             loaded_skin->pLoadedVinylsPack = nullptr;
+            unloaded_something += 1;
         }
 
         return unloaded_something;
@@ -1163,13 +1175,13 @@ int CarLoader::UnloadSkinPerms(LoadedSkin *loaded_skin) {
     int num_name_hashes = this->UnloadSkinLayers(name_hash_table, NUM_ELEMENTS(name_hash_table), loaded_skin->LoadedSkinLayersPerm,
                                                  loaded_skin->NumLoadedSkinLayersPerm);
 
-    if (num_name_hashes == 0) {
-        return 0;
+    if (num_name_hashes != 0) {
+        eUnloadStreamingTexture(name_hash_table, num_name_hashes);
+        loaded_skin->NumLoadedSkinLayersPerm = 0;
+        return 1;
     }
 
-    eUnloadStreamingTexture(name_hash_table, num_name_hashes);
-    loaded_skin->NumLoadedSkinLayersPerm = 0;
-    return 1;
+    return 0;
 }
 
 int CarLoader::UnloadSkin(LoadedSkin *loaded_skin) {
@@ -1669,7 +1681,7 @@ bool CarLoader::MakeSpaceInPool(int size) {
         ServiceResourceLoading();
     }
 
-    return this->MakeSpaceInCarMemoryPool(size, 0, false) != 0;
+    return this->MakeSpaceInCarMemoryPool(size, 0, false);
 }
 
 int CarLoader::MakeSpaceInCarMemoryPool(int largest_malloc_needed, int amount_free_needed, bool allocating_stream_header_chunks) {
@@ -1679,20 +1691,16 @@ int CarLoader::MakeSpaceInCarMemoryPool(int largest_malloc_needed, int amount_fr
 
     int amount_free = bCountFreeMemory(CarLoaderMemoryPoolNumber);
     int largest_malloc = bLargestMalloc((CarLoaderMemoryPoolNumber & 0xF) | 0x2000);
-    int unloaded_something;
 
-    // TODO simply while loop?
     if (amount_free < amount_free_needed || largest_malloc < largest_malloc_needed) {
-        do {
-            unloaded_something = this->RemoveSomethingFromCarMemoryPool(true);
-
-            if (unloaded_something == 0) {
-                break;
-            }
-
+        while (this->RemoveSomethingFromCarMemoryPool(true) != 0) {
             amount_free = bCountFreeMemory(CarLoaderMemoryPoolNumber);
             largest_malloc = bLargestMalloc((CarLoaderMemoryPoolNumber & 0xF) | 0x2000);
-        } while (amount_free < amount_free_needed || largest_malloc < largest_malloc_needed);
+
+            if (amount_free >= amount_free_needed && largest_malloc >= largest_malloc_needed) {
+                break;
+            }
+        }
     }
 
     if (amount_free < amount_free_needed || largest_malloc < largest_malloc_needed) {
@@ -1702,7 +1710,7 @@ int CarLoader::MakeSpaceInCarMemoryPool(int largest_malloc_needed, int amount_fr
     if (allocating_stream_header_chunks) {
         char *min_stream_header_chunks = nullptr;
 
-        for (int type = 0; type <= 1; type++) {
+        for (int type = 0; type < 2; type++) {
             bTList<eStreamingPack> *list = StreamingTexturePackLoader.GetLoadedStreamingPackList();
 
             if (type == 1) {
@@ -1918,6 +1926,11 @@ void CarLoader::FreeDefragmentStorage() {
     DefragmentParams.NumCopyStorage = 0;
 }
 
+#ifdef EA_PLATFORM_WIN32
+int CarLoader::DefragmentPool() {
+    return 0;
+}
+#else
 // UNSOLVED
 int CarLoader::DefragmentPool() {
     ProfileNode profile_node("TODO", 0);
@@ -1926,7 +1939,7 @@ int CarLoader::DefragmentPool() {
     }
 
     int ticks = bGetTicker();
-    void *allocation_table[1152];
+    void *allocation_table[MaxCarLoaderAllocations];
     int num_allocations = bMemoryGetAllocations(CarLoaderMemoryPoolNumber, allocation_table, NUM_ELEMENTS(allocation_table));
 
     bMemSet(&DefragmentParams, 0, sizeof(DefragmentParams));
@@ -2010,6 +2023,7 @@ int CarLoader::DefragmentPool() {
     this->MayNeedDefragmentation = 0;
     return 1;
 }
+#endif
 
 void CarLoader::BeginLoading(void (*callback)(uintptr_t), uintptr_t param) {
     if (this->LoadingInProgress != 0) {
@@ -2040,8 +2054,8 @@ void CarLoader::ServiceLoading() {
     if (num_can_unload > 0) {
         int num_free_slots = bCountFreeSlots(LoadedRideInfoSlotPool);
 
-        if (num_free_slots < 10) {
-            int num_to_unload = 10 - num_free_slots;
+        if (num_free_slots < NumRideInfoSlots / 2) {
+            int num_to_unload = NumRideInfoSlots / 2 - num_free_slots;
             int num_to_leave;
 
             if (num_to_unload > num_can_unload) {
@@ -2097,7 +2111,7 @@ void CarLoader::ServiceLoading() {
             LoadedCar *loaded_car = loaded_ride_info->pLoadedCar;
 
             if (loaded_solid_pack->LoadState == CARLOADSTATE_QUEUED) {
-                this->LoadSolidPack(loaded_solid_pack, loaded_car->ShouldWeStream());
+                this->LoadSolidPack(loaded_solid_pack, loaded_ride_info->pLoadedCar->ShouldWeStream());
                 return;
             }
 
