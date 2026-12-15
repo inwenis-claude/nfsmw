@@ -97,6 +97,33 @@ class cOnlineSettings {
     /* 0x050 */ bool EmailInformation;
     /* 0x054 */ bool ShareEmailAddress;
     /* 0x058 */ char CountryCode[3];
+#ifdef EA_PLATFORM_WIN32
+    bool Unknown3E;
+    bool IsUserHostingLANServer;
+    bool IsPrivateRoom;
+    bool ShowPlayerNames;
+    bool ShowBadConnectionWarning;
+    bool AppearOffline;
+    bool ShowForeignReg;
+    int Unknown48;
+    int SelectedGameRoomListOption;
+    int SelectedConnectingScreen;
+    eOnlinePrevPage ePrevPage;
+
+  private:
+    OnlineRaceParameters TheOnlineRaceSettings;
+    TODO::eOnlineState onlineState;
+    TODO::eOnlineState lastState;
+    char NetworkUserName[20];
+    char NetworkPersona[20];
+    char NetworkPasswd[20];
+    char LANUserName[20];
+    char LANPersona[20];
+    char LANPasswd[20];
+    bool inErrorState;
+    char Unknown0E9[21];
+    bool bLoggedInToBuddyServer;
+#else
     /* 0x05c */ bool IsUserHostingLANServer;
     /* 0x060 */ bool IsPrivateRoom;
     /* 0x064 */ bool ShowPlayerNames;
@@ -119,6 +146,7 @@ class cOnlineSettings {
     /* 0x0e8 */ char LANPersona[20];
     /* 0x0fc */ char LANPasswd[20];
     /* 0x110 */ bool bLoggedInToBuddyServer;
+#endif
     static char LobbyServerAddr[32];
     static uint16 LobbyServerPort;
 };
