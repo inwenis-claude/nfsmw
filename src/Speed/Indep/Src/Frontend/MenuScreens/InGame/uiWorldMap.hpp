@@ -266,7 +266,7 @@ class WorldMap : public UIWidgetMenu {
     bool bLeftHeldOnMap;             // offset 0x194, size 0x1, Decl: 362
     float fSnapDist;                 // offset 0x198, size 0x4
 #ifdef EA_PLATFORM_WIN32
-    ActionQueue *mActionQ; // the PC executable has no such member: placed last so the other members keep their offsets
+    ActionQueue *mActionQ; // not in the PC exe layout, kept last so the other members keep their PC offsets
 #endif
     static GIcon *mGPSingIcon;       // size: 0x4, address: 0x8041B640, Decl: 191
 };
