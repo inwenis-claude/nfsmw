@@ -38,7 +38,7 @@ class HashMap {
             if (collisionoverflow) {
                 return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
             } else {
-                                return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
+                return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
             }
         }
     };
