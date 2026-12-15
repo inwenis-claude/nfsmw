@@ -292,7 +292,7 @@ struct OpenDisculatorFile {
           totalSectorOffset(dirEntry.TotalSectorOffset), //
           seekPos(0),                                    //
           size(dirEntry.Size),                           //
-          filename(_filename) {}
+          filename(bAllocateSharedString(_filename)) {}
 
     ~OpenDisculatorFile() {}
 
@@ -407,7 +407,7 @@ EAFileHandle DisculatorDriver::Open(const char *name, int oflags, int *pParentFi
         bFileDirectoryEntry *dirEntry = this->FindDirectoryEntry(name);
         if (dirEntry != nullptr) {
             if (GiantDataFileHandle[dirEntry->FileNumber] != -1) {
-                OpenDisculatorFile *odf = new OpenDisculatorFile(*dirEntry, bAllocateSharedString(name));
+                OpenDisculatorFile *odf = new OpenDisculatorFile(*dirEntry, name);
                 *pParentFileHandle = GiantDataFileHandle[dirEntry->FileNumber];
                 return reinterpret_cast<int>(odf);
             } else {
@@ -488,7 +488,6 @@ bool DisculatorDriver::LoadGiantFiles(const char *giant_dir_filename, const char
         bReadAsync(f, dir, size, nullptr, nullptr);
 
         while (!bIsAsyncDone(f)) {
-            void DVDErrorTask(void *, int);
             DVDErrorTask(nullptr, 0);
             bThreadYield(8);
         }
@@ -563,8 +562,8 @@ bFileDirectoryEntry *DisculatorDriver::FindDirectoryEntry(const char *filename) 
         if (distance < 0)
             distance = -distance;
         if (distance < closest_distance) {
-            best_found_position = found_position;
             closest_distance = distance;
+            best_found_position = found_position;
         }
         found_position++;
     }
@@ -907,7 +906,9 @@ void bFile::HandleCompletedCallbacks() {
 
         bool delete_file_after_callback = false;
         if (file->CloseAfterCallbacks) {
-            delete_file_after_callback = file->NumPendingCallbacks == 0;
+            if (file->NumPendingCallbacks == 0) {
+                delete_file_after_callback = true;
+            }
         }
         if (callback_entry->Callback != nullptr) {
             MUTEX_unlock(&bFileMutex);
@@ -1058,7 +1059,7 @@ void bSeek(bFile *f, int position, int mode) {
     }
 }
 
-bool bIsAsyncDone(bFile *f) {
+int bIsAsyncDone(bFile *f) {
     bServiceFileSystem();
     if (f != nullptr) {
         return f->GetNumPendingCallbacks() == 0;

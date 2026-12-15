@@ -81,7 +81,7 @@ void bFileRunTimingTest();
 void bReadAsync(bFile *f, void *buf, int numbytes, void (*callback)(void *), void *param);
 void bServiceFileSystem();
 void bWrite(bFile *f, const void *buf, int num_bytes);
-bool bIsAsyncDone(bFile *f);
+int bIsAsyncDone(bFile *f);
 void bWaitUntilAsyncDone(bFile *f);
 void bInitFileSystem();
 

@@ -1,6 +1,25 @@
 #include "Speed/Indep/bWare/Inc/bWare.hpp"
 #include <cstddef>
+#include <cstdlib>
 
+#ifdef EA_PLATFORM_WIN32
+void *operator new(size_t size) {
+    return malloc(size);
+}
+
+void *operator new[](size_t size) {
+    return malloc(size);
+}
+
+void operator delete(void *ptr) {
+    free(ptr);
+}
+
+void operator delete[](void *ptr) {
+    free(ptr);
+}
+
+#else
 void *operator new(size_t size) {
 #ifdef MILESTONE_BUILD
     // TODO
@@ -32,6 +51,8 @@ void operator delete(void *ptr) {
 void operator delete[](void *ptr) {
     bFree(ptr);
 }
+
+#endif
 
 // STRIPPED
 void operator delete(void *ptr, int allocation_params) {}
