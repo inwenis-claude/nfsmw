@@ -263,7 +263,7 @@ Continuing:
                 }
             }
 
-            if (timeLeft < 1.0f && 0.0f < timeLeft) {
+            if (timeLeft < 1.0f && timeLeft > 0.0f) {
                 this->eCurNisRevingState = NIS_MERGE_WITH_PHYSICS;
             }
             break;

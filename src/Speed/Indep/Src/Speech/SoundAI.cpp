@@ -985,7 +985,7 @@ bool SoundAI::IsMusicActive() {
     if (this->mMusicFlow == nullptr) {
         return false;
     }
-    return this->mMusicFlow->GetState() != -1;
+    return this->mMusicFlow->GetState() == -1 ? false : true;
 }
 
 bool SoundAI::OnTask(HSIMTASK htask, float dT) {
@@ -1455,7 +1455,7 @@ void SoundAI::ShuffleActors() {
     }
 
     if (active.size() > 0) {
-        if ((this->mLeader == nullptr || !this->mLeader->IsActive()) || (this->mLeader == nullptr || this->mLeader->IsHeli())) {
+        if ((this->mLeader != nullptr && !this->mLeader->IsActive()) || (this->mLeader == nullptr || this->mLeader->IsHeli())) {
             for (Speech::copList::iterator i = active.begin(); i != active.end(); ++i) {
                 EAXCop *activecop = *i;
                 if (activecop->IsPrimary() && activecop->HasLOS()) {
@@ -1993,11 +1993,10 @@ void SoundAI::AddNewHeli(IVehicle *heli) {
             chopper->BackupArrives();
             return;
         }
-        if (this->mFocus != 1) {
-            return;
-        }
     }
-    this->mFlags |= HELI_INTRO_REQ;
+    if (this->mFocus == 1) {
+        this->mFlags |= HELI_INTRO_REQ;
+    }
 }
 
 int SoundAI::GetBattalionFromRoadID(int roadID) {
@@ -2313,7 +2312,7 @@ int SoundAI::GetVoice(int type) {
         case 3:
             for (Speech::voiceIDs::iterator i = mUsage.voices.begin(); i < mUsage.voices.end(); ++i) {
                 if (*i == Speech::Cross) {
-                    return_voice = Speech::Cross;
+                    return_voice = *i;
                     mUsage.voices.erase(i);
                     break;
                 }
@@ -2321,7 +2320,8 @@ int SoundAI::GetVoice(int type) {
             break;
         default:
             for (Speech::voiceIDs::iterator i = mUsage.voices.begin(); i < mUsage.voices.end(); ++i) {
-                if (*i >= Speech::Primary1 && *i <= Speech::Secondary3) {
+                if (*i == Speech::Primary1 || *i == Speech::Primary2 || *i == Speech::Primary3 || *i == Speech::Secondary1 || *i == Speech::Secondary2 ||
+                    *i == Speech::Secondary3) {
                     return_voice = *i;
                     mUsage.voices.erase(i);
                     break;

@@ -145,7 +145,17 @@ template <typename T, int ListSize, typename Enum, std::size_t EnumMax> class Li
 
   public:
     static int Count(Enum idx);
-    static iterator First(Enum idx); // TODO implement this on the bottom
+#ifdef EA_PLATFORM_WIN32
+    static iterator First(Enum idx) {
+        List &l = _mLists._buckets[idx];
+        if (!l.empty()) {
+            return *l.begin();
+        }
+        return nullptr;
+    }
+#else
+    static iterator First(Enum idx);
+#endif
     static iterator Last(Enum idx);
 
     template <typename Functor> static Functor ForEach(Enum idx, Functor f) {
