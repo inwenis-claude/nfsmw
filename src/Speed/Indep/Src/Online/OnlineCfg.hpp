@@ -39,7 +39,6 @@ enum eOnlineState {
 };
 };
 
-// total size: 0x114
 class cOnlineSettings {
   public:
     cOnlineSettings() {
