@@ -35,7 +35,10 @@ template <typename KeyType, typename T, typename Policy, bool Unk2, std::size_t 
         }
 
         T *Get() const {
-            return IsValid() ? mPtr : nullptr;
+            if (IsValid()) {
+                return mPtr;
+            }
+            return nullptr;
         }
 
         KeyType Key() const {
