@@ -9,7 +9,11 @@ void InitDisplaySystem();
 void ServicePlatform();
 extern "C" int bDoWithStack(void *function, void *stack_pointer, int arg1, int arg2);
 void EnableInterrupts();
+#ifdef EA_PLATFORM_WIN32
+inline void DVDErrorTask(void *, int) {}
+#else
 void DVDErrorTask(void *, int); // TODO remove and put where needed
+#endif
 void FlushCaches();
 
 #endif
