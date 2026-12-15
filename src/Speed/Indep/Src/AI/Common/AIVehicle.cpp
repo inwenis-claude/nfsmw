@@ -566,7 +566,10 @@ void AIVehicle::OnTaskSimulate(float dT) {
 }
 
 bool AIVehicle::OnClearCausality(float start_time) {
-    return Sim::GetTime() - start_time > Tweak_MaxAICausalityTime;
+    if (Sim::GetTime() - start_time > Tweak_MaxAICausalityTime) {
+        return true;
+    }
+    return false;
 }
 
 float AIVehicle::GetAcceleration(float at) const {
@@ -899,29 +902,24 @@ void AIVehicle::OnGasBrake(float dT) {
         return;
     }
 
-    bool reversing = false;
     this->GetInput()->SetControlGas(0.0f);
     this->GetInput()->SetControlBrake(0.0f);
     this->GetInput()->SetControlHandBrake(0.0f);
     this->GetInput()->SetControlSteeringVertical(0.0f);
 
-    if (this->mITransmission != nullptr) {
-        if (this->mITransmission->IsReversing()) {
-            reversing = true;
+    bool reversing = this->mITransmission != nullptr && this->mITransmission->IsReversing();
+
+    if (this->mITransmission != nullptr && this->GetVehicle()->GetDriverClass() == DRIVER_TRAFFIC) {
+        bool in_shock = this->GetVehicle()->InShock();
+        GearID drive_gear = reversing ? G_REVERSE : G_FIRST;
+        bool in_neutral = this->mITransmission->GetGear() == G_NEUTRAL;
+
+        if (in_shock ^ in_neutral) {
+            this->mITransmission->Shift(in_shock ? G_NEUTRAL : drive_gear);
         }
 
-        if (this->mITransmission != nullptr && this->GetVehicle()->GetDriverClass() == DRIVER_TRAFFIC) {
-            bool in_shock = this->GetVehicle()->InShock();
-            GearID drive_gear = reversing ? G_REVERSE : G_FIRST;
-            bool in_neutral = this->mITransmission->GetGear() == G_NEUTRAL;
-
-            if (in_shock ^ in_neutral) {
-                this->mITransmission->Shift(in_shock ? G_NEUTRAL : drive_gear);
-            }
-
-            if (in_shock) {
-                return;
-            }
+        if (in_shock) {
+            return;
         }
     }
 
@@ -979,7 +977,7 @@ float AIVehicle::GetPathDistanceRemaining() {
         const UMath::Vector3 &car_position = this->GetSimable()->GetRigidBody()->GetPosition();
         float path_distance_remaining = road_nav->GetPathDistanceRemaining();
 
-        if (path_distance_remaining == 0.0f) {
+        if (0.0f == path_distance_remaining) {
             AITarget *target = this->GetTarget();
             if (target->IsValid()) {
                 const UMath::Vector3 &target_position = target->GetPosition();
@@ -1063,7 +1061,7 @@ bool AIVehicle::WorldCollision(const UMath::Vector3 &pos, const UMath::Vector3 &
 
     WCollisionMgr::WorldCollisionInfo cInfo;
     if (WCollisionMgr(0, 3).CheckHitWorld(posToDest, cInfo, 2) != 0) {
-        if (0.5f < UMath::DistanceSquarexyz(posToDest[1], cInfo.fCollidePt)) {
+        if (UMath::DistanceSquarexyz(posToDest[1], cInfo.fCollidePt) > 0.5f) {
             return true;
         }
     }
@@ -1201,10 +1199,7 @@ bool AIVehicle::CanRespawn(bool respawnAvailable) {
     if (!respawnAvailable) {
         this->mCanRespawn = true;
     }
-    bool rv = false;
-    if (this->mCanRespawn) {
-        rv = this->mLastSpawnTime > 8.0f;
-    }
+    bool rv = this->mCanRespawn && this->mLastSpawnTime > 8.0f;
     if (!rv && respawnAvailable && this->mLastSpawnTime > kNeverVisibleRespawnTime) {
         rv = true;
     }
@@ -1760,10 +1755,7 @@ void AIVehicle::UpdateRoads() {
     UMath::Vector3 currentoff;
     UMath::Sub(ibody->GetPosition(), this->mCurrentRoad.GetPosition(), currentoff);
 
-    bool isvalid = false;
-    if (UMath::Length(currentoff) < 20.0f && this->mCurrentRoad.IsValid() && this->mFutureRoad.IsValid()) {
-        isvalid = true;
-    }
+    bool isvalid = UMath::Length(currentoff) < 20.0f && this->mCurrentRoad.IsValid() && this->mFutureRoad.IsValid();
 
     float timeSinceIncrement = Sim::GetTime() - this->mRoadIncrementTimer;
     if (isvalid && timeSinceIncrement < 0.02f) {
@@ -1775,10 +1767,7 @@ void AIVehicle::UpdateRoads() {
     float speed = UMath::Length(velocity);
 
     IPerpetrator *iperp;
-    bool bRaceRouteOnly = false;
-    if (this->GetOwner()->QueryInterface(&iperp) && iperp->IsRacing()) {
-        bRaceRouteOnly = true;
-    }
+    bool bRaceRouteOnly = this->GetOwner()->QueryInterface(&iperp) && iperp->IsRacing();
 
     this->mCurrentRoad.SetRaceFilter(bRaceRouteOnly);
     this->mFutureRoad.SetRaceFilter(bRaceRouteOnly);
@@ -1889,11 +1878,7 @@ const UMath::Vector3 &AIVehicle::GetSeekAheadPosition() {
     float timeSinceThink = Sim::GetTime() - this->mSeekAheadTimer;
     if (timeSinceThink > 0.33f) {
         IPerpetrator *iperp;
-        bool bRaceRouteOnly = false;
-
-        if (this->GetOwner()->QueryInterface(&iperp) && iperp->IsRacing()) {
-            bRaceRouteOnly = true;
-        }
+        bool bRaceRouteOnly = this->GetOwner()->QueryInterface(&iperp) && iperp->IsRacing();
 
         WRoadNav nav;
         nav.InitFromOtherNav(this->GetCurrentRoad(), false);
@@ -2257,12 +2242,8 @@ float ForcePursuitHeatLevel = 0.0f;
 void AIPerpVehicle::SetHeat(float heat) {
     int current = static_cast<int>(this->mHeat);
     int now = static_cast<int>(heat);
-    bool useRaceHeatNow = false;
-
-    if (GRaceStatus::Exists() && GRaceStatus::Get().GetPlayMode() == GRaceStatus::kPlayMode_Racing &&
-        (GRaceStatus::Get().GetRaceParameters() == nullptr || !GRaceStatus::Get().GetRaceParameters()->GetIsPursuitRace())) {
-        useRaceHeatNow = true;
-    }
+    bool useRaceHeatNow = GRaceStatus::Exists() && GRaceStatus::Get().GetPlayMode() == GRaceStatus::kPlayMode_Racing &&
+                          (GRaceStatus::Get().GetRaceParameters() == nullptr || !GRaceStatus::Get().GetRaceParameters()->GetIsPursuitRace());
 
     bool raceEventStatusChanged = useRaceHeatNow != this->mWasInRaceEventLastHeatUpdate;
     this->mWasInRaceEventLastHeatUpdate = useRaceHeatNow;
@@ -2319,7 +2300,9 @@ void AIPerpVehicle::AddCostToState(int cost) {
         bool challengeRace = false;
         GRaceParameters *parms = GRaceStatus::Get().GetRaceParameters();
         if (parms != nullptr) {
-            challengeRace = parms->GetRaceType() == GRace::kRaceType_Challenge;
+            if (parms->GetRaceType() == GRace::kRaceType_Challenge) {
+                challengeRace = true;
+            }
         }
         if (GRaceStatus::Get().GetRaceContext() == GRace::kRaceContext_Career || challengeRace) {
             this->mCostToState += cost;
@@ -2384,10 +2367,7 @@ void AIPerpVehicle::OnCausedExplosion(IExplosion *explosion, ISimable *to) {
     if (sim_time - chain_start_time <= Tweak_MaxAICausalityTime) {
         SimableType type = to->GetSimableType();
         IModel *model = to->GetModel();
-        bool bIsRootModel = false;
-        if (model != nullptr && model->IsRootModel()) {
-            bIsRootModel = true;
-        }
+        bool bIsRootModel = model != nullptr && model->IsRootModel();
 
         if (type == SIMABLE_SMACKABLE && bIsRootModel) {
             Attrib::Gen::smackable attribs(to->GetAttributes());
