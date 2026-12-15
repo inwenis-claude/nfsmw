@@ -45,6 +45,19 @@ bool IsAShittyEffect(uint32 group_key) {
     return false;
 }
 
+#ifdef EA_PLATFORM_WIN32
+void ExpandVector(const smVector3 *sv, bVector3 *bv) {
+    bv->x = sv->x;
+    bv->y = sv->y;
+    bv->z = sv->z;
+}
+
+void CompressVector(const bVector3 *bv, smVector3 *sv) {
+    sv->x = bv->x;
+    sv->y = bv->y;
+    sv->z = bv->z;
+}
+#else
 void ExpandVector(const smVector3 *sv, bVector3 *bv) {
     bv->x = sv->magnitude * (1.0f / 127 * sv->x);
     bv->y = sv->magnitude * (1.0f / 127 * sv->y);
@@ -62,6 +75,8 @@ void CompressVector(const bVector3 *bv, smVector3 *sv) {
     sv->z = static_cast<char>(norm.z);
     sv->magnitude = magn;
 }
+
+#endif
 
 void NotifyLibOfDeletion(void *lib, EmitterGroup *grp) {
     EmitterLibrary *emlib = reinterpret_cast<EmitterLibrary *>(lib);
@@ -196,7 +211,7 @@ void EmitterSystem::KillEverything() {
 }
 
 void InitParticleSlotPool() {
-    ParticleSlotPool = bNewSlotPool(0x40, 0x400, "ParticleSlotPool", 0);
+    ParticleSlotPool = bNewSlotPool(sizeof(EmitterParticle), 0x400, "ParticleSlotPool", 0);
     ParticleSlotPool->ClearFlag(SLOTPOOL_FLAG_ZERO_ALLOCATED_MEMORY);
     ParticleSlotPool->ClearFlag(SLOTPOOL_FLAG_OVERFLOW_IF_FULL);
 }

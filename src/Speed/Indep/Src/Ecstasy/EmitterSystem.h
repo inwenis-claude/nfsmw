@@ -16,6 +16,26 @@
 #include "Speed/Indep/bWare/Inc/bMath.hpp"
 #include "Texture.hpp"
 
+#ifdef EA_PLATFORM_WIN32
+// The PC particle keeps its vectors uncompressed
+class smVector3 {
+    // total size: 0x20
+  public:
+    float x;         // offset 0x0, size 0x4
+    float y;         // offset 0x4, size 0x4
+    float z;         // offset 0x8, size 0x4
+    float pad;       // offset 0xC, size 0x4
+    float magnitude; // offset 0x10, size 0x4
+    float pad2[3];   // offset 0x14, size 0xC
+
+    smVector3() {
+        this->x = 0.0f;
+        this->y = 0.0f;
+        this->z = 0.0f;
+        this->magnitude = 0.0f;
+    }
+};
+#else
 class smVector3 {
     // total size: 0x8
   public:
@@ -33,6 +53,8 @@ class smVector3 {
         this->magnitude = 0.0f;
     }
 };
+
+#endif
 
 enum EmitterControlState {
     ECS_ERROR = 0,
