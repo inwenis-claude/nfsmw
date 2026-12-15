@@ -247,6 +247,46 @@
    "merged_at": "2026-12-13T16:11:24Z",
    "merge_commit": "d941d149",
    "parent_commit": "3ea87ba2"
+  },
+  {
+   "number": 32,
+   "title": "PC: match SimpleRigidBody::DoRBCollisions and ScratchPtr ctor",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/32",
+   "merged_at": "2026-12-13T16:55:36Z",
+   "merge_commit": "d23795df",
+   "parent_commit": "d941d149"
+  },
+  {
+   "number": 33,
+   "title": "Update progress history",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/33",
+   "merged_at": "2026-12-13T16:55:40Z",
+   "merge_commit": "e6c9e15d",
+   "parent_commit": "d23795df"
+  },
+  {
+   "number": 34,
+   "title": "Use 20 slots for IVehicle::List on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/34",
+   "merged_at": "2026-12-15T07:50:25Z",
+   "merge_commit": "57bfc009",
+   "parent_commit": "e6c9e15d"
+  },
+  {
+   "number": 35,
+   "title": "PC: TrackStreamer matching (bMemSet inlining, equivalent rewrites)",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/35",
+   "merged_at": "2026-12-15T07:50:32Z",
+   "merge_commit": "dfe60c29",
+   "parent_commit": "57bfc009"
+  },
+  {
+   "number": 36,
+   "title": "AIPursuit: match attrib getters and SkidHitEnabled on PC",
+   "url": "https://github.com/inwenis-claude/nfsmw/pull/36",
+   "merged_at": "2026-12-15T07:50:39Z",
+   "merge_commit": "e94b18cc",
+   "parent_commit": "dfe60c29"
   }
  ],
  "meta": [
