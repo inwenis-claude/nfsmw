@@ -31,9 +31,9 @@ void *AudioMemoryManager::AllocateMemory(int size, const char *debug_name, bool 
 
     if (size <= bLargestMalloc(AudioMemoryPool)) {
         if (!FromTop) {
-            memptr = bMalloc(size, debug_name, 0, AudioMemoryPool & 0xF | 0x1000);
+            memptr = bMalloc(size, debug_name, 0, (AudioMemoryPool & 0xF) + 0x1000);
         } else {
-            memptr = bMalloc(size, debug_name, 0, AudioMemoryPool & 0xF | 0x1040);
+            memptr = bMalloc(size, debug_name, 0, (AudioMemoryPool & 0xF) + 0x1040);
         }
     } else {
         bMemoryPrintAllocationsByAddress(AudioMemoryPool, 0, 0x7FFFFFFF);

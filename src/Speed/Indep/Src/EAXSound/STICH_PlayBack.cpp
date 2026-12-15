@@ -167,8 +167,8 @@ int cStichWrapper::GetNumVoicesPlaying() {
 }
 
 void cStichWrapper::Play(int Vol, int Pitch, int Azimuth) {
-    this->SndParams.Vol = Vol;
     this->SndParams.Az = Azimuth;
+    this->SndParams.Vol = Vol;
     this->SndParams.Pitch = Pitch;
     this->Play(&this->SndParams);
 }

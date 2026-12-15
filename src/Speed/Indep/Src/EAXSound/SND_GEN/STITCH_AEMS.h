@@ -195,8 +195,13 @@ class AEMS_StichCollision {
     void SetFilter_HiPass(int x) {
         if (x < 0) {
             x = 0;
+#ifdef EA_PLATFORM_WIN32
+        } else if (x > 25000) {
+            x = 25000;
+#else
         } else if (x > 1000) {
             x = 1000;
+#endif
         }
         this->mData.filter_HiPass = x;
     }
@@ -387,8 +392,13 @@ class AEMS_StichWoosh {
     void SetFilter_HiPass(int x) {
         if (x < 0) {
             x = 0;
+#ifdef EA_PLATFORM_WIN32
+        } else if (x > 25000) {
+            x = 25000;
+#else
         } else if (x > 1000) {
             x = 1000;
+#endif
         }
         this->mData.filter_HiPass = x;
     }
@@ -579,8 +589,13 @@ class AEMS_StichStatic {
     void SetFilter_HiPass(int x) {
         if (x < 0) {
             x = 0;
+#ifdef EA_PLATFORM_WIN32
+        } else if (x > 25000) {
+            x = 25000;
+#else
         } else if (x > 1000) {
             x = 1000;
+#endif
         }
         this->mData.filter_HiPass = x;
     }

@@ -264,7 +264,13 @@ int SNDCTRL_getprogvol(int shandle);
 
 int SNDCTRL_lowpass(int shandle, int lowpasscutoff);
 
+#ifdef EA_PLATFORM_WIN32
+inline int SNDmemlimits(int startaddr, int endaddr) {
+    return 0;
+}
+#else
 int SNDmemlimits(int startaddr, int endaddr);
+#endif
 
 int SNDmemlargestunused(int *paddr);
 
