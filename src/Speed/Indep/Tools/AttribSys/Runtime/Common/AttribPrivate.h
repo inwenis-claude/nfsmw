@@ -79,7 +79,7 @@ class Collection {
     }
 
     void Release() const {
-        if (mRefCount >= 2) {
+        if (mRefCount > 1) {
             mRefCount--;
         } else {
             mRefCount = 0;

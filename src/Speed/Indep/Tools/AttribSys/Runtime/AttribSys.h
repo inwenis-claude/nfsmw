@@ -854,7 +854,7 @@ class Class {
             if (collisionoverrun) {
                 return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
             } else {
-                return (currententries * 20 / 16 + 3) & 0x1FFFFFFC;
+                return (currententries * 20 / 16 + 3) & 0xFFFFFFFC;
             }
         }
 
