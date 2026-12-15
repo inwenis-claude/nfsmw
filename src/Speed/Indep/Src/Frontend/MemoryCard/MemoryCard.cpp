@@ -117,8 +117,8 @@ MemoryCard::MemoryCard() {
     m_bAutoSaveIconShowing = false;
     m_bNeedToAllowControllerErrors = false;
     m_bNonSilentAutoSave = false;
-    m_bAutoLoadDone = false;
-    m_bMemcardScreenExiting = false;
+    SetAutoLoadDone(false);
+    SetMemcardScreenExiting(false);
     m_nPlayer = 0;
 #ifdef EA_PLATFORM_GAMECUBE
     char *pIcon = static_cast<char *>(bGetFile("memcard/icon1.raw", nullptr, 0));

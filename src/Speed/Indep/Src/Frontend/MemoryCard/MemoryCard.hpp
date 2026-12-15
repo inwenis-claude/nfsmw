@@ -170,6 +170,17 @@ class MemoryCard {
     bool IsListingOldSaveFiles() {
         return m_bListingOldSaveFiles;
     }
+#ifdef EA_PLATFORM_WIN32
+    // The PC build has neither the screen exiting nor the auto load state.
+    bool IsMemcardScreenExiting() {
+        return false;
+    }
+    void SetMemcardScreenExiting(bool bExiting) {}
+    bool IsAutoLoadDone() {
+        return true;
+    }
+    void SetAutoLoadDone(bool bDone) {}
+#else
     bool IsMemcardScreenExiting() {
         return m_bMemcardScreenExiting;
     }
@@ -182,6 +193,7 @@ class MemoryCard {
     void SetAutoLoadDone(bool bDone) {
         m_bAutoLoadDone = bDone;
     }
+#endif
     MemoryCardMessage *GetPendingMessage() {
         return m_PendingMessage;
     }
@@ -317,8 +329,10 @@ class MemoryCard {
     bool m_bAutoSaveIconShowing;                // offset 0x80, size 0x1
     bool m_bNeedToAllowControllerErrors;        // offset 0x84, size 0x1
     bool m_bNonSilentAutoSave;                  // offset 0x88, size 0x1
+#ifndef EA_PLATFORM_WIN32
     bool m_bAutoLoadDone;                       // offset 0x8C, size 0x1
     bool m_bMemcardScreenExiting;               // offset 0x90, size 0x1
+#endif
     MemoryCardMessage *m_PendingMessage;        // offset 0x94, size 0x4
     RealmcIface::GameInfo *m_pGameInfo;         // offset 0x98, size 0x4
     int m_ReqOp;                                // offset 0x9C, size 0x4
@@ -330,9 +344,18 @@ class MemoryCard {
     int m_EntryCount;                           // offset 0xB0, size 0x4
     int m_nPlayer;                              // offset 0xB4, size 0x4
     uint32 m_Header[2];                         // offset 0xB8, size 0x8
+#ifdef EA_PLATFORM_WIN32
+    // The PC build uses one buffer for both names.
+    union {
+        char m_Filename[32];
+        char m_BootupFilename[32];
+    };
+    int m_GameTitle[16];
+#else
     char m_Filename[32];                        // offset 0xC0, size 0x20
     char m_BootupFilename[32];                  // offset 0xE0, size 0x20
     int m_GameTitle[32];                        // offset 0x100, size 0x80
+#endif
     SaveType m_Type;                            // offset 0x180, size 0x4
     uint32 m_DataSize;                          // offset 0x184, size 0x4
     int32 m_TimeOffsetSec;                      // offset 0x188, size 0x4
