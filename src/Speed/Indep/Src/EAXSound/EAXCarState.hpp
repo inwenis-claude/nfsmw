@@ -6,6 +6,7 @@
 #include "Speed/Indep/Src/EAXSound/EAXCar.hpp"
 #include "Speed/Indep/Src/Generated/AttribSys/Classes/engineaudio.h"
 #include "Speed/Indep/Src/Generated/AttribSys/Classes/pvehicle.h"
+#include "Speed/Indep/Src/Generated/AttribSys/Classes/transmission.h"
 #include "Speed/Indep/Src/Generated/CarTypes.hpp"
 #include "Speed/Indep/Src/Physics/CarBasics.hpp"
 #include "Speed/Indep/Src/World/Car.hpp"
@@ -63,6 +64,10 @@ class EAX_CarState : public UTL::Collections::Listable<EAX_CarState, 10> {
 
         Attrib::Gen::pvehicle vehicleinfo(this->mAttributes);
         Attrib::Gen::engine engine(vehicleinfo.engine(0), 0, nullptr);
+#ifdef EA_PLATFORM_WIN32
+        Attrib::Gen::transmission transmission(vehicleinfo.transmission(0), 0, nullptr);
+        this->mTopGear = transmission.Num_GEAR_RATIO() - 1;
+#endif
 
         static int PlayerUpgrade = 0;
         if (this->mContext == Sound::CONTEXT_PLAYER) {
@@ -159,7 +164,11 @@ class EAX_CarState : public UTL::Collections::Listable<EAX_CarState, 10> {
     }
     // bool IsOnlineCar() {}
     int GetTopGear() {
+#ifdef EA_PLATFORM_WIN32
+        return this->mTopGear;
+#else
         return SEVENTH_GEAR;
+#endif
     }
 
     // int GetRacePosition() {}
@@ -358,6 +367,9 @@ class EAX_CarState : public UTL::Collections::Listable<EAX_CarState, 10> {
     Sound::Driveline mDriveline;          // offset 0x1D8, size 0x8, Decl: 272
     Sound::SirenState mSirenState;        // offset 0x1E0, size 0x4, Decl: 273
     bool mHotPursuit;                     // offset 0x1E4, size 0x1, Decl: 274
+#ifdef EA_PLATFORM_WIN32
+    int mTopGear;
+#endif
     Attrib::Gen::pvehicle mAttributes;    // offset 0x1E8, size 0x14, Decl: 277
     Attrib::Gen::engineaudio mEngineInfo; // offset 0x1FC, size 0x14, Decl: 278
     Sound::Context mContext;              // offset 0x210, size 0x4, Decl: 282

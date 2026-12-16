@@ -140,8 +140,8 @@ void SFXCTL_Tunnel::UpdateDriveBySnds(float t) {
             ((this->tTimeToWaitBeforeAnotherDriveBy < 0.01f && this->pLastZoneWePlayedWooshFor == zone) || this->pLastZoneWePlayedWooshFor != zone)) {
             if (g_WooshVol_vs_Vel.GetValue(this->m_pEAXCar->GetPhysCar()->GetVelocityMagnitude()) > 0.01f) {
                 this->bPlayDriveBy = true;
-                this->tTimeToWaitBeforeAnotherDriveBy = TIME_TO_WAIT_BETWEEN_WOOSH;
                 this->pLastZoneWePlayedWooshFor = zone;
+                this->tTimeToWaitBeforeAnotherDriveBy = TIME_TO_WAIT_BETWEEN_WOOSH;
                 this->vDriveByLoc = bVector3(FutureCarPos.x, FutureCarPos.y, this->m_pEAXCar->GetPhysCar()->GetPosition()->z + 10.0f);
                 this->m_fIntensity = g_WooshVol_vs_Vel.GetValue(this->m_pEAXCar->GetPhysCar()->GetVelocityMagnitude());
 
@@ -320,8 +320,8 @@ void SFXCTL_Tunnel::UpdateOcclusion(float t) {
             UMath::Vector4 DirectionVec;
 
             originToBarrier[0].x = -SndCamera::GetWorldCarPos3(0)->y;
-            originToBarrier[0].y = SndCamera::GetWorldCarPos3(0)->z;
             originToBarrier[0].z = SndCamera::GetWorldCarPos3(0)->x;
+            originToBarrier[0].y = SndCamera::GetWorldCarPos3(0)->z;
 
             originToBarrier[1].z = this->GetPhysCar()->GetPosition()->x;
             originToBarrier[1].x = -this->GetPhysCar()->GetPosition()->y;
@@ -390,8 +390,8 @@ void SFXCTL_Tunnel::UpdateMixerOutputs() {
 }
 
 void SFXCTL_Tunnel::UpdateCityVerb(float t) {
-    int ncurrentoffset = 0;
     this->m_PrevReverbZone = this->m_CurReverbZone;
+    int ncurrentoffset = 0;
 
     if (ReverbAccessor.IsValid()) {
         int nFXOffset;
@@ -409,7 +409,7 @@ void SFXCTL_Tunnel::UpdateCityVerb(float t) {
         }
     }
 
-    if (static_cast<unsigned int>(this->m_CurReverbZone) >= RVRB_MAX_TYPES) {
+    if (this->m_CurReverbZone >= RVRB_MAX_TYPES || this->m_CurReverbZone < 0) {
         if (g_pEAXSound->GetSndGameMode() == SND_FRONTEND) {
             this->m_CurReverbZone = RVRB_CARSHOW_SML;
         } else {
@@ -458,8 +458,8 @@ void SFXCTL_Tunnel::SetCurrentReverbType(eREVERBFX ereverbtype, int reverboffset
     this->m_TargetType = ereverbtype;
     this->ReflRamp.Initialize(0.0f, 1.0f, g_REVERBFXMODULES[this->m_ReverbType].FadeOut, LINEAR);
     this->m_CurWetGinsuTarget = 0.0f;
-    this->m_CurDryGinsuTarget = 1.0f;
     this->m_CurWetAemsTarget = 0.0f;
+    this->m_CurDryGinsuTarget = 1.0f;
     this->m_CurDryAemsTarget = 1.0f;
 }
 
@@ -473,8 +473,8 @@ void SFXCTL_Tunnel::UpdateReflectionParams(float t) {
                 this->bIsReadyForSwitch = true;
             }
             this->bFadingIn = true;
-            this->m_ReverbType = this->m_TargetType;
             this->bFadingOut = false;
+            this->m_ReverbType = this->m_TargetType;
             this->ReflRamp.Initialize(0.0f, 1.0f, g_REVERBFXMODULES[this->m_TargetType].FadeIn, LINEAR);
 
             this->m_CurWetGinsu = this->m_CurWetGinsuTarget;
