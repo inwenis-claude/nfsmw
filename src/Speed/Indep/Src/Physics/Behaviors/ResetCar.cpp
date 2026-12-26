@@ -334,17 +334,21 @@ bool ResetCar::ResetVehicle(bool manual) {
         return true;
     }
 
-    ResetCookie cookie;
-    if (this->HasResetPosition() && (!manual || this->mVehicleBody == nullptr || !this->mVehicleBody->GetInvulnerability())) {
-        cookie = this->mCookies.Oldest();
-        if (cookie.flags & 1) {
-            this->FindNearestRoad(&cookie);
-        }
-        if (this->ResetTo(cookie.position, cookie.direction, manual)) {
-            this->mCookies.Clear();
-            this->mCookies.AddNew(cookie);
-            return true;
-        }
+    if (!this->HasResetPosition()) {
+        return false;
+    }
+    if (manual && this->mVehicleBody != nullptr && this->mVehicleBody->GetInvulnerability()) {
+        return false;
+    }
+
+    ResetCookie cookie = this->mCookies.Oldest();
+    if (cookie.flags & 1) {
+        this->FindNearestRoad(&cookie);
+    }
+    if (this->ResetTo(cookie.position, cookie.direction, manual)) {
+        this->mCookies.Clear();
+        this->mCookies.AddNew(cookie);
+        return true;
     }
 
     return false;

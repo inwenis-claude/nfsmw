@@ -89,7 +89,11 @@ void DamageCopCar::CheckUpright(float dT) {
                 flippedover = true;
             }
         }
-        this->mFlippedOver = !flippedover ? 0.0f : (this->mFlippedOver + dT);
+        if (flippedover) {
+            this->mFlippedOver += dT;
+        } else {
+            this->mFlippedOver = 0.0f;
+        }
         if (this->mFlippedOver > Tweak_DamageCop_FlippedOverDeathTime) {
             this->Destroy();
         }

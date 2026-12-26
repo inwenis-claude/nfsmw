@@ -483,13 +483,13 @@ void EngineSpline::OnTaskSimulate(float dT) {
             this->AutoShift();
         }
 
-        if (this->mGearShiftTimer <= 0.0f) {
-            this->mGearShiftTimer = 0.0f;
-        } else {
+        if (this->mGearShiftTimer > 0.0f) {
             this->mGearShiftTimer -= dT;
             if (this->mGearShiftTimer < 0.0f) {
                 this->mGearShiftTimer = 0.0f;
             }
+        } else {
+            this->mGearShiftTimer = 0.0f;
         }
 
         float max_w = RPM2RPS(this->mEngineInfo->RED_LINE());

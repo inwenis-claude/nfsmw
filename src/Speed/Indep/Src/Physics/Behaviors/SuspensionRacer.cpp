@@ -1646,9 +1646,8 @@ void SuspensionRacer::TuneWheelParams(Chassis::State &state) {
 
         // speedbreaker increases front tire friction relative to the absolute steering input
         if (this->mGameBreaker > 0.0f && Physics::Wheels::IsFront(i)) {
-            float over_boost = this->mGameBreaker * UMath::Abs(state.steer_input) * 0.75f + 1.0f;
-            lateral_boost = over_boost;
-            friction_boost *= over_boost;
+            lateral_boost = this->mGameBreaker * UMath::Abs(state.steer_input) * 0.75f + 1.0f;
+            friction_boost *= lateral_boost;
         }
         this->mTires[i]->ScaleTractionBoost(friction_boost);
         this->mTires[i]->SetLateralBoost(lateral_boost);
@@ -1660,7 +1659,7 @@ void SuspensionRacer::TuneWheelParams(Chassis::State &state) {
             this->mTires[i]->SetTractionCircle(circle);
         }
         // traction is increased by perfect shifts in drag races and also by engaging the nitrous
-        this->mTires[i]->ScaleTractionBoost(state.nos_boost * state.shift_boost); // TODO might not match on MSVC
+        this->mTires[i]->ScaleTractionBoost(state.nos_boost * state.shift_boost);
 
         // popped tires are permanently braking and have reduced traction
         if ((1 << i) & state.blown_tires) {
