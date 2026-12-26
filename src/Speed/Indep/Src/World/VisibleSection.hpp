@@ -19,7 +19,7 @@ inline char GetScenerySectionLetter(int section_number) {
 
 inline bool IsRegularScenerySection(int section_number) {
     char section_letter = GetScenerySectionLetter(section_number);
-    return section_letter >= 'A' && section_letter < 'U';
+    return section_letter >= 'A' && section_letter <= 'T';
 }
 
 inline int GetScenerySubsectionNumber(int section_number) {
@@ -50,7 +50,7 @@ inline bool IsScenerySectionDrivable(int section_number) {
     }
 
     int subsection_number = GetScenerySubsectionNumber(section_number);
-    return subsection_number > 0 && subsection_number < ScenerySectionLODOffset;
+    return subsection_number >= 1 && subsection_number < ScenerySectionLODOffset;
 }
 
 inline int GetDrivableSectionNumber(int lod_section_number) {

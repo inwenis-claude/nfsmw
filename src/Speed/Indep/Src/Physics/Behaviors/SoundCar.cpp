@@ -149,9 +149,10 @@ void SoundCar::OnService(SoundConn::Pkt_Car_Service &svc) {
             Sound::WheelConfig idx;
 
             if (Physics::Wheels::IsFront(i)) {
-                idx = Sound::EAX4WD_FL;
                 if (Physics::Wheels::IsRight(i)) {
                     idx = Sound::EAX4WD_FR;
+                } else {
+                    idx = Sound::EAX4WD_FL;
                 }
             } else if (Physics::Wheels::IsRight(i)) {
                 idx = Sound::EAX4WD_RR;
@@ -175,7 +176,7 @@ void SoundCar::OnService(SoundConn::Pkt_Car_Service &svc) {
             svc.SetTraction(idx, pct);
             svc.SetOversteer(this->mSuspension->CalculateOversteerFactor());
             svc.SetUndersteer(this->mSuspension->CalculateUndersteerFactor());
-            svc.SetWheelSlip(idx, slip, -this->mSuspension->GetWheelSkid(i));
+            svc.SetWheelSlip(idx, slip, this->mSuspension->GetWheelSkid(i));
             svc.SetWheelLoad(idx, this->mSuspension->GetWheelLoad(i));
             svc.SetWheelZForce(idx, this->mSuspension->GetCompression(i));
 
@@ -383,10 +384,7 @@ Behavior *SoundRacer::Construct(const BehaviorParams &params) {
     }
 
     DriverClass driver_class = ivehicle->GetDriverClass();
-    Sound::Context ctx = Sound::CONTEXT_AIRACER;
-    if (driver_class == DRIVER_HUMAN) {
-        ctx = Sound::CONTEXT_PLAYER;
-    }
+    Sound::Context ctx = driver_class != DRIVER_HUMAN ? Sound::CONTEXT_AIRACER : Sound::CONTEXT_PLAYER;
     return new SoundRacer(params, ctx);
 }
 

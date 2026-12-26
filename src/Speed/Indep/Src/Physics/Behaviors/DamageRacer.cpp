@@ -35,7 +35,7 @@ DamageRacer::DamageRacer(const BehaviorParams &bp, const DamageParams &dp)
 DamageRacer::~DamageRacer() {}
 
 eTireDamage DamageRacer::GetTireDamage(unsigned int wheelId) const {
-    if (wheelId > 3) {
+    if (wheelId >= 4) {
         return TIRE_DAMAGE_NONE;
     }
     return static_cast<eTireDamage>(this->mDamage[wheelId]);

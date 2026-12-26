@@ -77,8 +77,14 @@ struct Clutch {
     float Update(float dT) {
         if (this->mTime > 0.0f) {
             this->mTime -= dT;
-            if (this->mTime <= 0.0f && this->mState == ENGAGING) {
-                this->mState = ENGAGED;
+            if (this->mTime <= 0.0f) {
+                switch (this->mState) {
+                    case ENGAGING:
+                        this->mState = ENGAGED;
+                        break;
+                    default:
+                        break;
+                }
             }
         }
 
@@ -472,8 +478,8 @@ void EngineRacer::Sabotage(float time) {
 
 bool EngineRacer::Blow() {
     if (!this->mBlown) {
-        this->mBlown = true;
         this->mSabotage = 0.0f;
+        this->mBlown = true;
         new EEngineBlown(this->GetOwner()->GetInstanceHandle());
         return true;
     }
@@ -529,10 +535,11 @@ GearID EngineRacer::GuessGear(Mps speed) const {
 
         float shift_at = this->GetShiftPoint(this_gear, next_gear);
         float this_rpm = this->GuessRPM(speed, this_gear);
-        if (this_rpm <= shift_at) {
+        if (this_rpm > shift_at) {
+            result = next_gear;
+        } else {
             break;
         }
-        result = next_gear;
     }
 
     return result;
@@ -687,7 +694,7 @@ static const bool Tweak_UseSportShift = true; // TODO use
 // static const float Tweak_SportShiftTime; // TODO value and use
 
 bool EngineRacer::SportShift(GearID gear) {
-    if (gear == this->mGear || gear <= G_NEUTRAL || this->IsGearChanging())
+    if (gear == this->mGear || gear < G_FIRST || this->IsGearChanging())
         return false;
 
     ShiftPotential potential = this->GetShiftPotential();
@@ -1321,7 +1328,7 @@ void EngineRacer::OnTaskSimulate(float dT) {
 
 // Credits: Brawltendo
 float EngineRacer::GetShiftPoint(GearID from_gear, GearID to_gear) const {
-    if (from_gear <= G_REVERSE) {
+    if (from_gear < G_NEUTRAL) {
         return 0.0f;
     }
     if (to_gear <= G_NEUTRAL) {
@@ -1634,11 +1641,13 @@ void EngineDragster::ComputeEngineHeat(float t) {
         return;
     }
 
-    if (this->GetGear() != G_FIRST || mBoost <= 0.0f) {
-        float delta = this->mOverrev > 0.0f ? EngineHeatUpRedLine : EngineHeatCoolDown;
-        this->mHeat = bMax(0.0f, delta * t + this->mHeat);
-        if (this->mHeat >= EngineHeatBlownThreshold && Blow()) {
-            this->mHeat = EngineHeatBlownFlag;
-        }
+    if (this->GetGear() == G_FIRST && mBoost > 0.0f) {
+        return;
+    }
+
+    float delta = this->mOverrev > 0.0f ? EngineHeatUpRedLine : EngineHeatCoolDown;
+    this->mHeat = bMax(0.0f, delta * t + this->mHeat);
+    if (this->mHeat >= EngineHeatBlownThreshold && Blow()) {
+        this->mHeat = EngineHeatBlownFlag;
     }
 }

@@ -11,10 +11,11 @@ inline float VU0_v3dotprod(const UMath::Vector3 &a, const UMath::Vector3 &b) {
 
 // Decl: 59
 inline void VU0_v3crossprod(const UMath::Vector3 &a, const UMath::Vector3 &b, UMath::Vector3 &dest) {
-    UMath::Vector3 result; // TODO
-    dest.x = a.y * b.z - a.z * b.y;
-    dest.y = a.z * b.x - a.x * b.z;
-    dest.z = a.x * b.y - a.y * b.x;
+    UMath::Vector3 result;
+    result.x = a.y * b.z - a.z * b.y;
+    result.y = a.z * b.x - a.x * b.z;
+    result.z = a.x * b.y - a.y * b.x;
+    dest = result;
 }
 
 // Decl: Carbon: UVectorMathCPU.hpp: 94, GC MW: UVectorMathGC.hpp: 26, PS2 MW: UVectorMath.hpp: 354
@@ -28,7 +29,11 @@ inline void VU0_v4unitcrossprodxyz(const UMath::Vector4 &a, const UMath::Vector4
 
 // Decl: Carbon: UVectorMathCPU.hpp: 129, GC MW: UVectorMathGC.hpp: 220, PS2 MW: UVectorMath.hpp: 621
 inline void VU0_v3unit(const UMath::Vector3 &a, UMath::Vector3 &result) {
-    float rlen = VU0_rsqrt(VU0_v3lengthsquare(a));
+    float lensq = VU0_v3lengthsquare(a);
+    float rlen = 0.0f;
+    if (lensq > UMath::Epsilon) {
+        rlen = VU0_rsqrt(lensq);
+    }
     VU0_v3scale(a, rlen, result);
 }
 
@@ -73,17 +78,27 @@ inline void VU0_v3scale(const UMath::Vector3 &a, const UMath::Vector3 &b, UMath:
 }
 
 // Decl: 213
-inline void VU0_v4scale(const UMath::Vector4 &a, const float scaleby, UMath::Vector4 &result) {}
+inline void VU0_v4scale(const UMath::Vector4 &a, const float scaleby, UMath::Vector4 &result) {
+    result.x = a.x * scaleby;
+    result.y = a.y * scaleby;
+    result.z = a.z * scaleby;
+    result.w = a.w * scaleby;
+}
 
 // Decl: 269
 inline void VU0_v3scaleadd(const UMath::Vector3 &a, const float scaleby, const UMath::Vector3 &b, UMath::Vector3 &result) {
-    result.x = a.x + b.x * scaleby;
-    result.y = a.y + b.y * scaleby;
-    result.z = a.z + b.z * scaleby;
+    result.x = b.x + a.x * scaleby;
+    result.y = b.y + a.y * scaleby;
+    result.z = b.z + a.z * scaleby;
 }
 
 // Decl: Carbon: UVectorMathCPU.hpp: 285
-inline void VU0_v4scaleadd(const UMath::Vector4 &a, const float scaleby, const UMath::Vector4 &b, UMath::Vector4 &result) {}
+inline void VU0_v4scaleadd(const UMath::Vector4 &a, const float scaleby, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = b.x + a.x * scaleby;
+    result.y = b.y + a.y * scaleby;
+    result.z = b.z + a.z * scaleby;
+    result.w = b.w + a.w * scaleby;
+}
 
 // Decl: Carbon: UVectorMathCPU.hpp: 293, GC MW: UVectorMathGC.hpp: 62, PS2 MW: UVectorMath.hpp: 1223
 inline void VU0_v3negate(UMath::Vector3 &result) {
@@ -125,7 +140,8 @@ inline float VU0_v4distancexz(const UMath::Vector4 &p1, const UMath::Vector4 &p2
 
 // Decl: Carbon: UVectorMathCPU.hpp: 354, GC MW: UVectorMathGC.hpp: 274, PS2 MW: UVectorMath.hpp: 1014
 inline float VU0_v3length(const UMath::Vector3 &a) {
-    return VU0_sqrt(VU0_v3lengthsquare(a));
+    float lensq = VU0_v3lengthsquare(a);
+    return VU0_sqrt(lensq);
 }
 
 // Decl: Carbon: UVectorMathCPU.hpp: 359, GC MW: UVectorMathGC.hpp: 279, PS2 MW: UVectorMath.hpp: 1571
@@ -160,17 +176,74 @@ inline float VU0_v3lengthsquare(const UMath::Vector3 &a) {
 
 // Decl: Carbon: UVectorMathCPU.hpp: 415
 inline float VU0_v4lengthsquarexyz(const UMath::Vector4 &a) {
-    return 0.0f; // TODO
+    return a.x * a.x + a.y * a.y + a.z * a.z;
+}
+
+inline float VU0_v4lengthsquare(const UMath::Vector4 &a) {
+    return a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w;
+}
+
+inline void VU0_v4add(const UMath::Vector4 &a, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = a.x + b.x;
+    result.y = a.y + b.y;
+    result.z = a.z + b.z;
+    result.w = a.w + b.w;
+}
+
+inline void VU0_v4addxyz(const UMath::Vector4 &a, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = a.x + b.x;
+    result.y = a.y + b.y;
+    result.z = a.z + b.z;
+}
+
+inline void VU0_v4sub(const UMath::Vector4 &a, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = a.x - b.x;
+    result.y = a.y - b.y;
+    result.z = a.z - b.z;
+    result.w = a.w - b.w;
+}
+
+inline void VU0_v4subxyz(const UMath::Vector4 &a, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = a.x - b.x;
+    result.y = a.y - b.y;
+    result.z = a.z - b.z;
+}
+
+inline void VU0_v4scalexyz(const UMath::Vector4 &a, const float scaleby, UMath::Vector4 &result) {
+    result.x = a.x * scaleby;
+    result.y = a.y * scaleby;
+    result.z = a.z * scaleby;
+}
+
+inline void VU0_v4scalexyz(const UMath::Vector4 &a, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = a.x * b.x;
+    result.y = a.y * b.y;
+    result.z = a.z * b.z;
+}
+
+inline void VU0_v4scaleaddxyz(const UMath::Vector4 &a, const float scaleby, const UMath::Vector4 &b, UMath::Vector4 &result) {
+    result.x = b.x + a.x * scaleby;
+    result.y = b.y + a.y * scaleby;
+    result.z = b.z + a.z * scaleby;
+}
+
+inline float VU0_v4dotprodxyz(const UMath::Vector4 &a, const UMath::Vector4 &b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
 // Decl: 420
-inline float VU0_sqrt(const float a) {
 #ifdef EA_PLATFORM_XENON
+inline float VU0_sqrt(const float a) {
     return __fsqrts(a);
-#else
-    // TODO
-#endif
 }
+#endif
+
+#ifdef EA_PLATFORM_WIN32
+inline float VU0_rsqrt(const float a) {
+    float s = VU0_sqrt(a);
+    return s != 0.0f ? 1.0f / s : 0.0f;
+}
+#endif
 
 // Decl: 487
 inline void VU0_MATRIX3x4_vect3mult(const UMath::Vector3 &v, const UMath::Matrix4 &m, UMath::Vector3 &result) {

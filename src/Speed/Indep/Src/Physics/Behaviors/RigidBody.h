@@ -305,7 +305,7 @@ class RigidBody : public Behavior,
     float GetOrientToGround() const override;
 
     bool IsInGroundContact() const override {
-        return this->mData->leversInContact != 0;
+        return this->mData->leversInContact;
     }
 
     unsigned int GetNumContactPoints() const override {

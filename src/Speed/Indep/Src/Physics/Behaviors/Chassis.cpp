@@ -274,8 +274,9 @@ void Chassis::SetCOG(float extra_bias, float extra_ride) {
         fwbias = 0.5f;
     }
     float cg_z = (front_z - rear_z) * fwbias + rear_z;
-    float cg_y = INCH2METERS(this->mAttributes.ROLL_CENTER()) - (dim_y + UMath::Max(INCH2METERS(this->mAttributes.RIDE_HEIGHT().At(0) + extra_ride),
-                                                                                    INCH2METERS(this->mAttributes.RIDE_HEIGHT().At(1) + extra_ride)));
+    float roll_center = INCH2METERS(this->mAttributes.ROLL_CENTER());
+    float cg_y = roll_center - (dim_y + UMath::Max(INCH2METERS(this->mAttributes.RIDE_HEIGHT().At(0) + extra_ride),
+                                                   INCH2METERS(this->mAttributes.RIDE_HEIGHT().At(1) + extra_ride)));
     UVector3 cog(0.0f, cg_y, cg_z);
     this->mRBComplex->SetCenterOfGravity(cog);
     return;

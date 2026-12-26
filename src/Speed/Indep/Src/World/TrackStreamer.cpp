@@ -698,8 +698,8 @@ void TrackStreamer::InitRegion(const char *region_stream_filename, bool split_sc
     bool flush_hibernating_sections = false;
 
     if (this->SplitScreen != split_screen) {
-        this->SplitScreen = split_screen;
         flush_hibernating_sections = true;
+        this->SplitScreen = split_screen;
     }
     if (!bStrEqual(this->StreamFilenames[1], region_stream_filename)) {
         flush_hibernating_sections = true;
@@ -917,7 +917,7 @@ void TrackStreamer::SectionLoadedCallback(TrackStreamingSection *section) {
 
     for (int position_number = 0; position_number < 2; position_number++) {
         StreamingPositionEntry *position_entry = &this->StreamingPositionEntries[position_number];
-        if ((section->CurrentlyVisible >> position_number) & 1) {
+        if (section->CurrentlyVisible & (1 << position_number)) {
             StreamingPositionEntry *position_entry = &this->StreamingPositionEntries[position_number];
             position_entry->NumSectionsLoaded++;
             position_entry->AmountLoaded += section->Size;
@@ -2109,7 +2109,7 @@ void TrackStreamer::HandleLoading() {
 
     if ((this->LoadingPhase == ALLOCATING_TEXTURE_SECTIONS || this->LoadingPhase == ALLOCATING_GEOMETRY_SECTIONS ||
          this->LoadingPhase == ALLOCATING_REGULAR_SECTIONS) &&
-        this->NumSectionsLoading < 1) {
+        this->NumSectionsLoading <= 0) {
         int num_sections_unactivated = 0;
         for (int n = 0; n < this->NumTrackStreamingSections; n++) {
             TrackStreamingSection *section = &this->pTrackStreamingSections[n];
@@ -2264,7 +2264,7 @@ void TrackStreamer::AssignLoadingPriority() {
         int best_priority = 99;
         for (int position_number = 0; position_number < 2; position_number++) {
             StreamingPositionEntry *position_entry = &this->StreamingPositionEntries[position_number];
-            if ((section->CurrentlyVisible >> position_number) & 1) {
+            if (section->CurrentlyVisible & (1 << position_number)) {
                 {
                     int priority = this->GetLoadingPriority(section, position_entry, false);
                     if (priority < best_priority) {

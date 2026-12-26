@@ -221,10 +221,7 @@ eVehicleCacheResult AITrafficManager::OnQueryVehicleCache(const IVehicle *remove
     }
 
     if (whosasking == this) {
-        if (removethis->IsActive()) {
-            return VCR_WANT;
-        }
-        if (removethis->IsLoading()) {
+        if (removethis->IsActive() || removethis->IsLoading()) {
             return VCR_WANT;
         }
     } else if (ComparePtr(whosasking, INIS::Get())) {
@@ -593,6 +590,8 @@ bool AITrafficManager::ValidateVehicle(IVehicle *ivehicle, float density) const 
         float offscreen_dist = TrafficOffScreenDistance.GetValue(density);
         if (ivehicle->GetOffscreenTime() > offscreen_time) {
             invalid = Sim::DistanceToCamera(ivehicle->GetPosition()) > offscreen_dist;
+        } else {
+            invalid = false;
         }
     }
 

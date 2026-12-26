@@ -44,6 +44,14 @@ struct TireState : public bTNode<TireState> {
         {
         }
 
+#ifndef EA_PLATFORM_PLAYSTATION2
+        ~Effect() {
+            if (this->mGroup != nullptr) {
+                this->mGroup->UnSubscribe();
+            }
+        }
+#endif
+
         void ResetGroup() {
             this->mGroup = nullptr;
             this->mEmitterKey = 0;
@@ -245,6 +253,8 @@ TireState::~TireState() {
     this->KillSkids();
     this->Remove();
 
+#ifdef EA_PLATFORM_PLAYSTATION2
+    // Keep the cleanup inlined in the PS2 destructor.
     if (this->mDriveFX.mGroup != nullptr) {
         this->mDriveFX.mGroup->UnSubscribe();
     }
@@ -256,6 +266,7 @@ TireState::~TireState() {
     if (this->mSlipFX.mGroup != nullptr) {
         this->mSlipFX.mGroup->UnSubscribe();
     }
+#endif
 }
 
 static const float MinimumSkidWidthScale = 0.3f;

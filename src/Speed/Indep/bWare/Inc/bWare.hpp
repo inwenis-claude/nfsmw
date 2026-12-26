@@ -50,7 +50,6 @@
 
 #if defined(EA_PLATFORM_WIN32)
 #define bMemCpy(dest, src, numbytes) memcpy(dest, src, numbytes)
-#define bMemSet(dest, pattern, size) memset(dest, pattern, size)
 #define bMemCmp(s1, s2, numbytes) memcmp(s1, s2, numbytes)
 #else
 extern "C" {

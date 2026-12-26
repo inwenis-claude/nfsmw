@@ -596,7 +596,7 @@ AIPursuit::AIPursuit(Sim::Param params)
     Sim::ProfileTask(this->mSimulateTask, "AIPursuit");
 
     this->mIVehicleList.clear();
-    this->mIVehicleList.reserve(10);
+    this->mIVehicleList.reserve(IVehicle::List::Limit);
 
     this->mNearestCopInRoadblock = nullptr;
     this->mRoadBlockTimer = 0.0f;
@@ -701,8 +701,6 @@ Attrib::Gen::pursuitlevels *AIPursuit::GetPursuitLevelAttrib() const {
         if (this->GetTarget()->QueryInterface(&perp)) {
             plevels = perp->GetPursuitLevelAttrib();
         }
-    } else {
-        plevels = nullptr;
     }
     return plevels;
 }
@@ -714,8 +712,6 @@ Attrib::Gen::pursuitsupport *AIPursuit::GetPursuitSupportAttrib() const {
         if (this->GetTarget()->QueryInterface(&perp)) {
             ps = perp->GetPursuitSupportAttrib();
         }
-    } else {
-        ps = nullptr;
     }
     return ps;
 }
